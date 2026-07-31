@@ -1,0 +1,134 @@
+:root {
+  /* ==========================================================
+     COLORS
+  ========================================================== */
+
+  --color-white: #ffffff;
+  --color-ivory: #fffff5;
+  --color-champagne: #f7e7ce;
+  --color-cream: #fff8ee;
+  --color-beige: #e8dccb;
+  --color-soft-grey: #f6f6f6;
+
+  --color-gold: #d4af37;
+  --color-rose-gold: #b76e79;
+  --color-olive: #708238;
+
+  --color-charcoal: #2f2f2f;
+  --color-brown: #4b3832;
+  --color-muted: #7b7b7b;
+
+  /* ==========================================================
+     BACKGROUNDS
+  ========================================================== */
+
+  --background-primary: var(--color-ivory);
+  --background-secondary: var(--color-white);
+  --background-accent: var(--color-cream);
+
+  /* ==========================================================
+     TYPOGRAPHY
+  ========================================================== */
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-display: 'Cinzel', serif;
+  --font-editorial: 'Cormorant Garamond', serif;
+
+  /* ==========================================================
+     FONT SIZES
+  ========================================================== */
+
+  --text-xs: clamp(0.75rem, 0.7rem + 0.1vw, 0.8rem);
+  --text-sm: clamp(0.875rem, 0.85rem + 0.2vw, 0.95rem);
+  --text-base: clamp(1rem, 0.95rem + 0.3vw, 1.1rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.2rem + 0.5vw, 1.5rem);
+
+  --heading-1: clamp(3rem, 6vw, 6rem);
+  --heading-2: clamp(2.25rem, 5vw, 4.5rem);
+  --heading-3: clamp(1.75rem, 4vw, 3rem);
+  --heading-4: clamp(1.4rem, 3vw, 2rem);
+
+  /* ==========================================================
+     SPACING
+  ========================================================== */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ==========================================================
+     BORDER RADIUS
+  ========================================================== */
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ==========================================================
+     SHADOWS
+  ========================================================== */
+
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.06);
+
+  --shadow-medium: 0 15px 40px rgba(0, 0, 0, 0.08);
+
+  --shadow-luxury: 0 25px 70px rgba(0, 0, 0, 0.12);
+
+  --shadow-gold: 0 0 30px rgba(212, 175, 55, 0.25);
+
+  /* ==========================================================
+     GLASS EFFECT
+  ========================================================== */
+
+  --glass-bg: rgba(255, 255, 255, 0.55);
+
+  --glass-border: rgba(255, 255, 255, 0.35);
+
+  --glass-blur: 20px;
+
+  /* ==========================================================
+     TRANSITIONS
+  ========================================================== */
+
+  --transition-fast: 200ms ease;
+
+  --transition-normal: 400ms ease;
+
+  --transition-slow: 700ms ease;
+
+  --transition-luxury: 1200ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ==========================================================
+     LAYOUT
+  ========================================================== */
+
+  --container-width: 1280px;
+
+  --navbar-height: 80px;
+
+  --section-padding: clamp(5rem, 8vw, 8rem);
+
+  /* ==========================================================
+     Z INDEX
+  ========================================================== */
+
+  --z-background: -1;
+  --z-base: 1;
+  --z-content: 10;
+  --z-header: 100;
+  --z-overlay: 1000;
+  --z-modal: 1100;
+  --z-loader: 9999;
+}
