@@ -1,0 +1,59 @@
+/* ==========================================================
+   LAYOUT
+========================================================== */
+
+.page-container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: var(--section-padding);
+}
+
+/* ==========================================================
+   GLASS
+========================================================== */
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ==========================================================
+   GOLD
+========================================================== */
+
+.gold-border {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.gold-shadow {
+  box-shadow: var(--shadow-gold);
+}
+
+/* ==========================================================
+   TYPOGRAPHY
+========================================================== */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ==========================================================
+   DECORATION
+========================================================== */
+
+.ornament-divider {
+  width: 120px;
+  height: 2px;
+  margin-inline: auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold),
+    transparent
+  );
+}

@@ -30,11 +30,11 @@
      TYPOGRAPHY
   ========================================================== */
 
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Poppins', sans-serif;
-  --font-script: 'Great Vibes', cursive;
-  --font-display: 'Cinzel', serif;
-  --font-editorial: 'Cormorant Garamond', serif;
+  --font-heading: var(--font-playfair);
+  --font-body: var(--font-poppins);
+  --font-script: var(--font-script);
+  --font-display: var(--font-cinzel);
+  --font-editorial: var(--font-editorial);
 
   /* ==========================================================
      FONT SIZES

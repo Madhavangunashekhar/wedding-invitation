@@ -1,21 +1,18 @@
-import type { Metadata } from 'next';
-import './globals.css';
+import type { Metadata } from "next";
+
+import "./globals.css";
 
 import {
   playfair,
-  cormorant,
+  poppins,
   cinzel,
   greatVibes,
-  poppins,
-} from '@/lib/fonts';
+  cormorant,
+} from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: {
-    default: 'Wedding Invitation',
-    template: '%s | Wedding Invitation',
-  },
-  description:
-    'A luxury digital Christian wedding invitation with cinematic animations.',
+  title: "Wedding Invitation",
+  description: "Luxury Christian Wedding Invitation",
 };
 
 export default function RootLayout({
@@ -24,18 +21,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={[
-        playfair.variable,
-        cormorant.variable,
-        cinzel.variable,
-        greatVibes.variable,
-        poppins.variable,
-      ].join(' ')}
-      suppressHydrationWarning
-    >
-      <body className="min-h-screen bg-background text-text antialiased">
+    <html lang="en">
+      <body
+        className={`
+          ${playfair.variable}
+          ${poppins.variable}
+          ${cinzel.variable}
+          ${greatVibes.variable}
+          ${cormorant.variable}
+          antialiased
+        `}
+      >
         {children}
       </body>
     </html>
