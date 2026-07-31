@@ -138,3 +138,36 @@
     animation: none !important;
   }
 }
+
+/* ==========================================================
+   GOLD GLOW
+========================================================== */
+
+
+@keyframes luxuryGlow {
+
+  0% {
+
+    opacity:.6;
+
+    filter:drop-shadow(0 0 0px gold);
+
+  }
+
+  50%{
+
+    opacity:1;
+
+    filter:drop-shadow(0 0 12px rgba(212,175,55,.55));
+
+  }
+
+  100%{
+
+    opacity:.6;
+
+    filter:drop-shadow(0 0 0px gold);
+
+  }
+
+}
