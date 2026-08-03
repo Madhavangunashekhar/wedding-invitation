@@ -23,6 +23,14 @@ export default function LuxuryLoader({
     return () => clearTimeout(timer);
   }, [onComplete]);
 
+  const formattedDate = new Date(
+    wedding.weddingDate
+  ).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
   return (
     <motion.section
       className={styles.loader}
@@ -33,8 +41,14 @@ export default function LuxuryLoader({
     >
       <motion.div
         className={styles.content}
-        initial={{ y: 30, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        initial={{
+          y: 30,
+          opacity: 0,
+        }}
+        animate={{
+          y: 0,
+          opacity: 1,
+        }}
         transition={{
           delay: 0.4,
           duration: 1,
@@ -45,8 +59,9 @@ export default function LuxuryLoader({
         <Monogram />
 
         <div className={styles.date}>
-          {wedding.wedding.date}
+          {formattedDate}
         </div>
+
       </motion.div>
     </motion.section>
   );

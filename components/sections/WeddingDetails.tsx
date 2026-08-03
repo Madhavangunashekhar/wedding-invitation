@@ -1,12 +1,26 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { CalendarDays, Church, Clock3, Heart } from "lucide-react";
+import {
+  CalendarDays,
+  Church,
+  Clock3,
+  Heart,
+} from "lucide-react";
 
+import FadeUp from "@/components/animations/FadeUp";
 import InfoCard from "@/components/ui/InfoCard";
 import { wedding } from "@/data/wedding";
 
 export default function WeddingDetails() {
+  const formattedDate = new Date(
+    wedding.weddingDate
+  ).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
   return (
     <section
       id="details"
@@ -14,49 +28,51 @@ export default function WeddingDetails() {
     >
       <div className="page-container">
 
-        {/* Heading */}
+        {/* ===========================
+            Heading
+        =========================== */}
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: .8 }}
-          viewport={{ once: true }}
-          className="mb-20 text-center"
-        >
-          <p className="uppercase tracking-[0.4em] text-gray-500">
-            Our Wedding
-          </p>
+        <FadeUp>
+          <div className="mb-20 text-center">
 
-          <h2
-            className="mt-6 text-5xl md:text-6xl"
-            style={{
-              fontFamily: "var(--font-script)",
-            }}
-          >
-            {wedding.bride.firstName}
-            <span className="mx-5 text-[var(--color-gold)]">❤</span>
-            {wedding.groom.firstName}
-          </h2>
+            <p className="uppercase tracking-[0.4em] text-gray-500">
+              Our Wedding
+            </p>
 
-          <div className="luxury-divider" />
-        </motion.div>
+            <h2
+              className="mt-6 text-5xl md:text-6xl"
+              style={{
+                fontFamily: "var(--font-script)",
+              }}
+            >
+              {wedding.bride.firstName}
 
-        {/* Cards */}
+              <span className="mx-5 text-[var(--color-gold)]">
+                ❤
+              </span>
+
+              {wedding.groom.firstName}
+            </h2>
+
+            <div className="luxury-divider" />
+
+          </div>
+        </FadeUp>
+
+        {/* ===========================
+            Cards
+        =========================== */}
 
         <div className="grid gap-10 lg:grid-cols-2">
 
           {/* Ceremony */}
 
-          <motion.div
-            initial={{ opacity: 0, x: -60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
+          <FadeUp delay={0.2}>
             <InfoCard>
 
               <Church
-                className="mb-6 text-[var(--color-gold)]"
                 size={38}
+                className="mb-6 text-[var(--color-gold)]"
               />
 
               <h3 className="mb-8 text-3xl font-semibold">
@@ -67,40 +83,37 @@ export default function WeddingDetails() {
 
                 <p className="flex items-center gap-3">
                   <CalendarDays size={20} />
-                  Friday, September 4, 2026
+                  {formattedDate}
                 </p>
 
                 <p className="flex items-center gap-3">
                   <Clock3 size={20} />
-                  9:00 AM
+                  {wedding.ceremony.time}
                 </p>
 
                 <p className="flex items-center gap-3">
                   <Church size={20} />
-                  CSI St. Andrew's Church
+                  {wedding.ceremony.name}
                 </p>
 
                 <p className="pl-8 text-gray-600">
-                  Oorgaum, KGF
+                  {wedding.ceremony.address},{" "}
+                  {wedding.ceremony.city}
                 </p>
 
               </div>
 
             </InfoCard>
-          </motion.div>
+          </FadeUp>
 
           {/* Reception */}
 
-          <motion.div
-            initial={{ opacity: 0, x: 60 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
+          <FadeUp delay={0.4}>
             <InfoCard>
 
               <Heart
-                className="mb-6 text-[var(--color-gold)]"
                 size={38}
+                className="mb-6 text-[var(--color-gold)]"
               />
 
               <h3 className="mb-8 text-3xl font-semibold">
@@ -111,59 +124,62 @@ export default function WeddingDetails() {
 
                 <p className="flex items-center gap-3">
                   <Clock3 size={20} />
-                  12:30 PM
+                  {wedding.reception.time}
                 </p>
 
                 <p className="flex items-center gap-3">
                   <Heart size={20} />
-                  Mazad Grand Mahal
+                  {wedding.reception.name}
                 </p>
 
                 <p className="pl-8 text-gray-600">
-                  Ashok Nagar
+                  {wedding.reception.address}
+
                   <br />
-                  Oorgaumpet Road
-                  <br />
-                  KGF
+
+                  {wedding.reception.city}
                 </p>
 
               </div>
 
             </InfoCard>
-          </motion.div>
+          </FadeUp>
 
         </div>
 
-        {/* Bible Verse */}
+        {/* ===========================
+            Bible Verse
+        =========================== */}
 
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mx-auto mt-24 max-w-4xl"
-        >
-          <InfoCard className="text-center">
+        <FadeUp delay={0.6}>
 
-            <p
-              className="text-5xl"
-              style={{
-                fontFamily: "var(--font-script)",
-              }}
-            >
-              ✝
-            </p>
+          <div className="mx-auto mt-24 max-w-4xl">
 
-            <blockquote className="mx-auto mt-8 max-w-2xl text-2xl leading-relaxed italic">
-              "Therefore what God has joined together,
-              let no one separate."
-            </blockquote>
+            <InfoCard className="text-center">
 
-            <p className="mt-8 uppercase tracking-[0.3em] text-[var(--color-gold)]">
-              Mark 10:9
-            </p>
+              <p
+                className="text-5xl"
+                style={{
+                  fontFamily: "var(--font-script)",
+                }}
+              >
+                ✝
+              </p>
 
-          </InfoCard>
-        </motion.div>
+              <blockquote className="mx-auto mt-8 max-w-2xl text-2xl leading-relaxed italic">
+                "Therefore what God has joined together,
+                let no one separate."
+              </blockquote>
+
+              <p className="mt-8 uppercase tracking-[0.3em] text-[var(--color-gold)]">
+                Mark 10:9
+              </p>
+
+            </InfoCard>
+
+          </div>
+
+        </FadeUp>
 
       </div>
     </section>

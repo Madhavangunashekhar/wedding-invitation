@@ -1,61 +1,137 @@
 "use client";
 
 import { motion } from "framer-motion";
+
 import { wedding } from "@/data/wedding";
 
 export default function Footer() {
+  const formattedDate = new Date(
+    wedding.weddingDate
+  ).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
   return (
-    <section className="relative overflow-hidden py-32">
+    <footer
+      id="footer"
+      className="relative overflow-hidden bg-[var(--background-primary)] py-28"
+    >
       {/* Background Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.08),transparent_70%)]" />
+
+      <div className="absolute inset-0">
+
+        <div
+          className="
+            absolute
+            left-1/2
+            top-1/2
+            h-[700px]
+            w-[700px]
+            -translate-x-1/2
+            -translate-y-1/2
+            rounded-full
+            bg-yellow-300/10
+            blur-[160px]
+          "
+        />
+
+      </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
+        initial={{
+          opacity: 0,
+          y: 60,
+        }}
+        whileInView={{
+          opacity: 1,
+          y: 0,
+        }}
         viewport={{ once: true }}
+        transition={{
+          duration: 1,
+        }}
         className="relative z-10 mx-auto max-w-4xl px-6 text-center"
       >
-        <div className="mb-10 text-4xl text-[#D4AF37]">
-          ✝
-        </div>
+        {/* Cross */}
 
-        <p className="mb-6 tracking-[0.4em] text-gray-500 uppercase">
+        <motion.div
+          initial={{ scale: 0 }}
+          whileInView={{ scale: 1 }}
+          transition={{
+            delay: 0.3,
+          }}
+          className="mb-8 text-5xl text-[var(--color-gold)]"
+        >
+          ✝
+        </motion.div>
+
+        {/* Heading */}
+
+        <p className="mb-6 uppercase tracking-[0.5em] text-gray-500">
           Thank You
         </p>
 
-        <h2 className="mb-6 font-[var(--font-script)] text-7xl text-gray-800">
+        {/* Couple Names */}
+
+        <h2
+          className="
+            font-[var(--font-script)]
+            text-6xl
+            text-gray-800
+            md:text-7xl
+          "
+        >
           {wedding.bride.firstName}
-          <span className="mx-4 text-[#D4AF37]">&</span>
+
+          <span className="mx-5 text-[var(--color-gold)]">
+            ❤
+          </span>
+
           {wedding.groom.firstName}
         </h2>
 
-        <p className="mb-10 text-lg leading-8 text-gray-600">
-          We look forward to celebrating this joyful occasion
-          with you and your family.
+        {/* Divider */}
+
+        <div className="mx-auto my-12 h-px w-44 bg-gradient-to-r from-transparent via-[var(--color-gold)] to-transparent" />
+
+        {/* Message */}
+
+        <p className="mx-auto max-w-xl text-lg leading-8 text-gray-600">
+          Thank you for celebrating one of the most
+          meaningful days of our lives. Your love,
+          prayers, and blessings will forever remain
+          in our hearts.
         </p>
 
-        <div className="mx-auto mb-10 h-px w-52 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
+        {/* Date */}
 
-        <blockquote className="mx-auto max-w-2xl italic text-gray-600">
-          “Therefore what God has joined together,
-          let no one separate.”
-        </blockquote>
-
-        <p className="mt-4 text-sm tracking-[0.35em] uppercase text-[#D4AF37]">
-          Mark 10:9
+        <p className="mt-12 text-xl text-gray-700">
+          {formattedDate}
         </p>
+
+        {/* Venue */}
+
+        <p className="mt-3 text-gray-500">
+          {wedding.ceremony.name}
+          <br />
+          {wedding.ceremony.city}
+        </p>
+
+        {/* Bottom */}
 
         <div className="mt-16">
-          <p className="text-lg text-gray-500">
-            September 4, 2026
+
+          <div className="mx-auto mb-6 h-px w-24 bg-[var(--color-gold)]" />
+
+          <p className="text-sm uppercase tracking-[0.35em] text-[var(--color-gold)]">
+            Made with Love
           </p>
 
-          <p className="mt-2 text-gray-400">
-            CSI St. Andrew's Church • KGF
-          </p>
         </div>
+
       </motion.div>
-    </section>
+    </footer>
   );
 }

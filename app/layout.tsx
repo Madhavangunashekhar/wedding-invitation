@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-
+import LenisProvider from "@/lib/lenis";
 import "./globals.css";
 
 import {
@@ -23,17 +23,19 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`
-          ${playfair.variable}
-          ${poppins.variable}
-          ${cinzel.variable}
-          ${greatVibes.variable}
-          ${cormorant.variable}
-          antialiased
-        `}
-      >
-        {children}
-      </body>
+      className={`
+        ${playfair.variable}
+        ${poppins.variable}
+        ${cinzel.variable}
+        ${greatVibes.variable}
+        ${cormorant.variable}
+        antialiased
+      `}
+>
+  <LenisProvider />
+
+  {children}
+</body>
     </html>
   );
 }

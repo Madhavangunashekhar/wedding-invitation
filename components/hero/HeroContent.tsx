@@ -1,77 +1,198 @@
 "use client";
 
+import { motion } from "framer-motion";
+
 import { wedding } from "@/data/wedding";
 
-export default function HeroContent() {
-  return (
-    <div className="text-center">
+import HeroCountdown from "./HeroCountdown";
+import HeroActions from "./HeroActions";
+import ScrollIndicator from "./ScrollIndicator";
 
-      <p
-        className="
-        uppercase
-        tracking-[8px]
-        text-sm
-        text-neutral-500
-        mb-6
+export default function HeroContent() {
+  const formattedDate = new Date(
+    wedding.weddingDate
+  ).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  return (
+    <motion.section
+      initial={{
+        opacity: 0,
+        y: 40,
+      }}
+      animate={{
+        opacity: 1,
+        y: 0,
+      }}
+      transition={{
+        duration: 1,
+      }}
+      className="
+        relative
+        z-10
+        mx-auto
+        max-w-5xl
+        text-center
       "
+    >
+      {/* Small Heading */}
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.2 }}
+        className="
+          mb-8
+          uppercase
+          tracking-[0.55em]
+          text-gray-500
+        "
       >
         Together with their families
-      </p>
+      </motion.p>
 
-      <h1
-        className="
-        text-7xl
-        lg:text-8xl
-      "
-        style={{
-          fontFamily: "var(--font-script)",
+      {/* Bride */}
+
+      <motion.h1
+        initial={{
+          opacity: 0,
+          scale: 0.95,
         }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+        }}
+        transition={{
+          delay: 0.4,
+        }}
+        className="
+          font-[var(--font-script)]
+          text-6xl
+          text-gray-800
+          sm:text-7xl
+          md:text-8xl
+          lg:text-9xl
+        "
       >
         {wedding.bride.firstName}
-      </h1>
+      </motion.h1>
 
-      <div
+      {/* Heart */}
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6 }}
         className="
-        text-3xl
-        text-[var(--color-gold)]
-        my-4
-      "
+          my-4
+          text-5xl
+          text-[var(--color-gold)]
+        "
       >
         ❤
-      </div>
+      </motion.div>
 
-      <h2
-        className="
-        text-7xl
-        lg:text-8xl
-      "
-        style={{
-          fontFamily: "var(--font-script)",
+      {/* Groom */}
+
+      <motion.h1
+        initial={{
+          opacity: 0,
+          scale: 0.95,
         }}
+        animate={{
+          opacity: 1,
+          scale: 1,
+        }}
+        transition={{
+          delay: 0.8,
+        }}
+        className="
+          font-[var(--font-script)]
+          text-6xl
+          text-gray-800
+          sm:text-7xl
+          md:text-8xl
+          lg:text-9xl
+        "
       >
         {wedding.groom.firstName}
-      </h2>
+      </motion.h1>
 
-      <div className="luxury-divider" />
+      {/* Divider */}
 
-      <p
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1 }}
         className="
-        tracking-[5px]
-        uppercase
-        text-neutral-600
-      "
+          my-12
+          flex
+          items-center
+          justify-center
+          gap-5
+        "
       >
-        September 4, 2026
-      </p>
+        <div className="h-px w-24 bg-[var(--color-gold)]" />
 
-      <p className="mt-3 text-xl">
-        CSI St. Andrew's Church
-      </p>
+        <div className="text-2xl text-[var(--color-gold)]">
+          ✝
+        </div>
 
-      <p className="text-neutral-500">
-        Oorgaum, KGF
-      </p>
+        <div className="h-px w-24 bg-[var(--color-gold)]" />
+      </motion.div>
 
-    </div>
+      {/* Wedding Date */}
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2 }}
+        className="
+          text-lg
+          uppercase
+          tracking-[0.45em]
+          text-gray-600
+        "
+      >
+        {formattedDate}
+      </motion.p>
+
+      {/* Ceremony */}
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4 }}
+        className="mt-8 space-y-2"
+      >
+        <p className="text-2xl font-medium text-gray-700">
+          {wedding.ceremony.name}
+        </p>
+
+        <p className="text-lg text-gray-600">
+          {wedding.ceremony.address},{" "}
+          {wedding.ceremony.city}
+        </p>
+
+        <p className="text-lg text-gray-600">
+          {wedding.ceremony.time}
+        </p>
+      </motion.div>
+
+      {/* Countdown */}
+
+      <HeroCountdown />
+
+      {/* Buttons */}
+
+      <HeroActions />
+
+      {/* Scroll */}
+
+      <ScrollIndicator />
+    </motion.section>
   );
 }

@@ -1,13 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ReactNode } from "react";
 
-interface TimelineItemProps {
+import { TimelineItem as TimelineData } from "@/types/timeline";
+
+interface TimelineItemProps
+  extends Omit<TimelineData, "icon"> {
   icon: ReactNode;
-  title: string;
-  time?: string;
-  description?: string;
 }
 
 export default function TimelineItem({
@@ -17,13 +16,8 @@ export default function TimelineItem({
   description,
 }: TimelineItemProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className="relative flex gap-8"
-    >
+    <div className="relative flex gap-8">
+
       {/* Left Column */}
 
       <div className="flex w-16 flex-col items-center">
@@ -54,14 +48,15 @@ export default function TimelineItem({
             bg-[var(--color-gold)]
           "
         />
+
       </div>
 
-      {/* Right */}
+      {/* Right Content */}
 
       <div className="pb-16">
 
         {time && (
-          <p className="mb-2 uppercase tracking-[0.25em] text-sm text-gray-500">
+          <p className="mb-2 text-sm uppercase tracking-[0.25em] text-gray-500">
             {time}
           </p>
         )}
@@ -77,6 +72,7 @@ export default function TimelineItem({
         )}
 
       </div>
-    </motion.div>
+
+    </div>
   );
 }

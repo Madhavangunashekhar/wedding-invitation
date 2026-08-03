@@ -24,7 +24,7 @@ export default function Envelope({
 
     setTimeout(() => {
       onComplete();
-    }, 2500);
+    }, 2200);
   }
 
   return (
@@ -37,7 +37,7 @@ export default function Envelope({
               rotateX: opened ? -180 : 0,
             }}
             transition={{
-              duration: 1.2,
+              duration: 1,
             }}
           />
 
@@ -47,7 +47,7 @@ export default function Envelope({
             }}
             transition={{
               delay: .8,
-              duration: 1.3,
+              duration: 1.1,
             }}
           >
             <InvitationCard />
