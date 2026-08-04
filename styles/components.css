@@ -1,0 +1,75 @@
+/* ==========================================================
+   LUXURY COMPONENT STYLES
+========================================================== */
+
+/* ---------- Primary Button ---------- */
+
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--color-gold),
+    #e9c75d
+  );
+
+  color: white;
+  border-radius: 999px;
+  padding: 1rem 2.25rem;
+
+  font-weight: 500;
+
+  transition: all .35s ease;
+
+  box-shadow:
+    0 10px 30px rgba(212,175,55,.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 18px 40px rgba(212,175,55,.35);
+}
+
+/* ---------- Luxury Card ---------- */
+
+.luxury-card {
+  background: rgba(255,255,255,.72);
+
+  backdrop-filter: blur(20px);
+
+  border:1px solid rgba(212,175,55,.15);
+
+  border-radius:32px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.08);
+}
+
+/* ---------- Divider ---------- */
+
+.luxury-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1rem;
+
+  margin:3rem auto;
+
+  color:var(--color-gold);
+}
+
+.luxury-divider::before,
+.luxury-divider::after{
+
+  content:"";
+
+  width:90px;
+  height:1px;
+
+  background:linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold),
+    transparent
+  );
+}

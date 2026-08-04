@@ -1,0 +1,173 @@
+/* ==========================================================
+   KEYFRAMES
+========================================================== */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes luxury-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slow-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% center;
+  }
+
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* ==========================================================
+   ANIMATION UTILITIES
+========================================================== */
+
+.animate-fade-up {
+  animation: fade-up var(--transition-normal) both;
+}
+
+.animate-fade-down {
+  animation: fade-down var(--transition-normal) both;
+}
+
+.animate-fade-in {
+  animation: fade-in var(--transition-normal) both;
+}
+
+.animate-scale {
+  animation: luxury-scale var(--transition-normal) both;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: slow-rotate 40s linear infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+
+  background-size: 200% auto;
+
+  animation: shimmer 3s linear infinite;
+}
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-down,
+  .animate-fade-in,
+  .animate-scale,
+  .animate-float,
+  .animate-rotate-slow,
+  .animate-shimmer {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================
+   GOLD GLOW
+========================================================== */
+
+
+@keyframes luxuryGlow {
+
+  0% {
+
+    opacity:.6;
+
+    filter:drop-shadow(0 0 0px gold);
+
+  }
+
+  50%{
+
+    opacity:1;
+
+    filter:drop-shadow(0 0 12px rgba(212,175,55,.55));
+
+  }
+
+  100%{
+
+    opacity:.6;
+
+    filter:drop-shadow(0 0 0px gold);
+
+  }
+
+}
