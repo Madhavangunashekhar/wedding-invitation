@@ -5,3 +5,11 @@
 @import "../styles/animations.css";
 @import "../styles/utilities.css";
 @import "../styles/components.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}

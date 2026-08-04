@@ -1,5 +1,5 @@
 "use client";
-
+import FloatingOrnaments from "@/components/effects/FloatingOrnaments";
 export default function HeroBackground() {
   return (
     <>
@@ -129,6 +129,11 @@ export default function HeroBackground() {
           backgroundSize: "24px 24px",
         }}
       />
+      {/* ==========================================
+          Floating Luxury Ornaments
+      ========================================== */}
+
+      <FloatingOrnaments />
     </>
   );
 }

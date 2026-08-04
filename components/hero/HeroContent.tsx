@@ -1,8 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 import { wedding } from "@/data/wedding";
+
+import Reveal from "@/components/animations/Reveal";
+import FadeScale from "@/components/animations/FadeScale";
+import Floating from "@/components/animations/Floating";
 
 import HeroCountdown from "./HeroCountdown";
 import HeroActions from "./HeroActions";
@@ -18,18 +20,7 @@ export default function HeroContent() {
   });
 
   return (
-    <motion.section
-      initial={{
-        opacity: 0,
-        y: 40,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      transition={{
-        duration: 1,
-      }}
+    <section
       className="
         relative
         z-10
@@ -40,159 +31,144 @@ export default function HeroContent() {
     >
       {/* Small Heading */}
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2 }}
-        className="
-          mb-8
-          uppercase
-          tracking-[0.55em]
-          text-gray-500
-        "
-      >
-        Together with their families
-      </motion.p>
+      <Reveal>
+        <p
+          className="
+            mb-8
+            uppercase
+            tracking-[0.55em]
+            text-gray-500
+          "
+        >
+          Together with their families
+        </p>
+      </Reveal>
 
       {/* Bride */}
 
-      <motion.h1
-        initial={{
-          opacity: 0,
-          scale: 0.95,
-        }}
-        animate={{
-          opacity: 1,
-          scale: 1,
-        }}
-        transition={{
-          delay: 0.4,
-        }}
-        className="
-          font-[var(--font-script)]
-          text-6xl
-          text-gray-800
-          sm:text-7xl
-          md:text-8xl
-          lg:text-9xl
-        "
-      >
-        {wedding.bride.firstName}
-      </motion.h1>
+      <Reveal delay={0.15}>
+        <h1
+          className="
+            font-[var(--font-script)]
+            text-6xl
+            text-gray-800
+            sm:text-7xl
+            md:text-8xl
+            lg:text-9xl
+          "
+        >
+          {wedding.bride.firstName}
+        </h1>
+      </Reveal>
 
-      {/* Heart */}
+      {/* Cross */}
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="
-          my-4
-          text-5xl
-          text-[var(--color-gold)]
-        "
-      >
-        ❤
-      </motion.div>
+      <Reveal delay={0.3}>
+        <Floating duration={6}>
+          <div
+            className="
+              my-5
+              text-5xl
+              text-[var(--color-gold)]
+            "
+          >
+            ✝
+          </div>
+        </Floating>
+      </Reveal>
 
       {/* Groom */}
 
-      <motion.h1
-        initial={{
-          opacity: 0,
-          scale: 0.95,
-        }}
-        animate={{
-          opacity: 1,
-          scale: 1,
-        }}
-        transition={{
-          delay: 0.8,
-        }}
-        className="
-          font-[var(--font-script)]
-          text-6xl
-          text-gray-800
-          sm:text-7xl
-          md:text-8xl
-          lg:text-9xl
-        "
-      >
-        {wedding.groom.firstName}
-      </motion.h1>
+      <Reveal delay={0.45}>
+        <h1
+          className="
+            font-[var(--font-script)]
+            text-6xl
+            text-gray-800
+            sm:text-7xl
+            md:text-8xl
+            lg:text-9xl
+          "
+        >
+          {wedding.groom.firstName}
+        </h1>
+      </Reveal>
 
       {/* Divider */}
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-        className="
-          my-12
-          flex
-          items-center
-          justify-center
-          gap-5
-        "
-      >
-        <div className="h-px w-24 bg-[var(--color-gold)]" />
+      <Reveal delay={0.6}>
+        <div
+          className="
+            my-12
+            flex
+            items-center
+            justify-center
+            gap-5
+          "
+        >
+          <div className="h-px w-24 bg-[var(--color-gold)]" />
 
-        <div className="text-2xl text-[var(--color-gold)]">
-          ✝
+          <div className="text-2xl text-[var(--color-gold)]">
+            ✝
+          </div>
+
+          <div className="h-px w-24 bg-[var(--color-gold)]" />
         </div>
-
-        <div className="h-px w-24 bg-[var(--color-gold)]" />
-      </motion.div>
+      </Reveal>
 
       {/* Wedding Date */}
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="
-          text-lg
-          uppercase
-          tracking-[0.45em]
-          text-gray-600
-        "
-      >
-        {formattedDate}
-      </motion.p>
+      <Reveal delay={0.75}>
+        <p
+          className="
+            text-lg
+            uppercase
+            tracking-[0.45em]
+            text-gray-600
+          "
+        >
+          {formattedDate}
+        </p>
+      </Reveal>
 
       {/* Ceremony */}
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="mt-8 space-y-2"
-      >
-        <p className="text-2xl font-medium text-gray-700">
-          {wedding.ceremony.name}
-        </p>
+      <Reveal delay={0.9}>
+        <div className="mt-8 space-y-2">
+          <p className="text-2xl font-medium text-gray-700">
+            {wedding.ceremony.name}
+          </p>
 
-        <p className="text-lg text-gray-600">
-          {wedding.ceremony.address},{" "}
-          {wedding.ceremony.city}
-        </p>
+          <p className="text-lg text-gray-600">
+            {wedding.ceremony.address},{" "}
+            {wedding.ceremony.city}
+          </p>
 
-        <p className="text-lg text-gray-600">
-          {wedding.ceremony.time}
-        </p>
-      </motion.div>
+          <p className="text-lg text-gray-600">
+            {wedding.ceremony.time}
+          </p>
+        </div>
+      </Reveal>
 
       {/* Countdown */}
 
-      <HeroCountdown />
+      <FadeScale delay={1.05}>
+        <HeroCountdown />
+      </FadeScale>
 
-      {/* Buttons */}
+      {/* Actions */}
 
-      <HeroActions />
+      <FadeScale delay={1.2}>
+        <HeroActions />
+      </FadeScale>
 
-      {/* Scroll */}
+      {/* Scroll Indicator */}
 
-      <ScrollIndicator />
-    </motion.section>
+      <FadeScale delay={1.35}>
+        <Floating duration={5}>
+          <ScrollIndicator />
+        </Floating>
+      </FadeScale>
+    </section>
   );
 }

@@ -8,7 +8,7 @@ export default function Timeline() {
   return (
     <section
       id="timeline"
-      className="bg-white py-28"
+      className="scroll-mt-20 bg-white py-28"
     >
       <div className="page-container max-w-4xl">
 

@@ -9,6 +9,7 @@ import WeddingDetails from "@/components/sections/WeddingDetails";
 import Timeline from "@/components/sections/Timeline";
 import Countdown from "@/components/sections/Countdown";
 import Footer from "@/components/footer/Footer";
+import Parallax from "@/components/animations/Parallax";
 
 export default function Hero() {
   return (
@@ -26,6 +27,7 @@ export default function Hero() {
       <main
         id="hero"
         className="
+          scroll-mt-20
           relative
           flex
           min-h-screen
@@ -39,7 +41,9 @@ export default function Hero() {
       >
         {/* Background */}
 
-        <HeroBackground />
+        <Parallax offset={80}>
+          <HeroBackground />
+        </Parallax>
 
         {/* Hero Content */}
 

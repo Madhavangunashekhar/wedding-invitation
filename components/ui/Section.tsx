@@ -1,23 +1,26 @@
+"use client";
+
 import { ReactNode } from "react";
-import { cn } from "@/utils/cn";
 
 interface SectionProps {
+  id: string;
   children: ReactNode;
-  id?: string;
   className?: string;
 }
 
 export default function Section({
-  children,
   id,
-  className,
+  children,
+  className = "",
 }: SectionProps) {
   return (
     <section
       id={id}
-      className={cn("py-20 md:py-28 lg:py-32", className)}
+      className={`scroll-mt-20 py-28 ${className}`}
     >
-      {children}
+      <div className="page-container">
+        {children}
+      </div>
     </section>
   );
 }
