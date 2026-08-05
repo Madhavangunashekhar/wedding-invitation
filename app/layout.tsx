@@ -1,4 +1,7 @@
-import type { Metadata } from "next";
+import type {
+  Metadata,
+  Viewport,
+} from "next";
 
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -18,12 +21,113 @@ import {
   cormorant,
 } from "@/lib/fonts";
 
+import { siteConfig } from "@/lib/site";
+
 export const metadata: Metadata = {
-  title:
-    "Pooja & Prasanna | Wedding Invitation",
+  metadataBase: siteConfig.url,
+
+  title: {
+    default: siteConfig.title,
+
+    template:
+      `%s | ${siteConfig.name}`,
+  },
 
   description:
-    "Wedding invitation of Pooja M and Prasanna Kumar S on September 4, 2026.",
+    siteConfig.description,
+
+  applicationName:
+    siteConfig.title,
+
+  keywords: [
+    ...siteConfig.keywords,
+  ],
+
+  authors: [
+    {
+      name: siteConfig.name,
+    },
+  ],
+
+  creator:
+    siteConfig.name,
+
+  publisher:
+    siteConfig.name,
+
+  category:
+    "Wedding Invitation",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  openGraph: {
+    type: "website",
+
+    locale:
+      siteConfig.locale,
+
+    url: "/",
+
+    siteName:
+      siteConfig.title,
+
+    title:
+      siteConfig.title,
+
+    description:
+      siteConfig.description,
+  },
+
+  twitter: {
+    card: "summary",
+
+    title:
+      siteConfig.title,
+
+    description:
+      siteConfig.description,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+
+    googleBot: {
+      index: true,
+      follow: true,
+
+      "max-image-preview":
+        "large",
+
+      "max-snippet": -1,
+
+      "max-video-preview": -1,
+    },
+  },
+
+  manifest:
+    "/manifest.webmanifest",
+
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+
+  initialScale: 1,
+
+  viewportFit: "cover",
+
+  colorScheme: "light",
+
+  themeColor:
+    siteConfig.themeColor,
 };
 
 export default function RootLayout({
@@ -32,7 +136,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang={siteConfig.language}>
       <body
         className={`
           ${playfair.variable}
