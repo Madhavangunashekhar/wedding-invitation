@@ -16,7 +16,7 @@ export default function Footer() {
   return (
     <footer
       id="footer"
-      className="scroll-mt-20 relative overflow-hidden bg-[var(--background-primary)] py-28"
+      className="scroll-mt-24 relative overflow-hidden bg-[var(--background-primary)] py-28"
     >
       {/* Background Glow */}
 

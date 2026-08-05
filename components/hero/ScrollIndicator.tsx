@@ -7,13 +7,16 @@ export default function ScrollIndicator() {
     <motion.div
       initial={{
         opacity: 0,
+        y: 20,
       }}
       animate={{
         opacity: 1,
+        y: 0,
       }}
       transition={{
         delay: 2,
         duration: 1,
+        ease: [0.22, 1, 0.36, 1],
       }}
       className="
         mt-20
@@ -23,7 +26,7 @@ export default function ScrollIndicator() {
         justify-center
       "
     >
-      {/* Text */}
+      {/* Scroll text */}
 
       <p
         className="
@@ -36,44 +39,53 @@ export default function ScrollIndicator() {
         Scroll Down
       </p>
 
-      {/* Mouse */}
+      {/* Mouse outline */}
 
       <div
         className="
-          mt-5
+          relative
+          mt-6
           flex
-          h-12
-          w-6
+          h-14
+          w-7
           justify-center
           rounded-full
           border
-          border-[var(--color-gold)]
+          border-[rgba(212,175,55,0.45)]
+          bg-white/20
+          backdrop-blur-sm
         "
       >
+        {/* Animated mouse dot */}
+
         <motion.div
           animate={{
             y: [0, 18, 0],
+            opacity: [1, 0.35, 1],
+            scale: [1, 1.15, 1],
           }}
           transition={{
-            duration: 1.8,
+            duration: 2,
             repeat: Infinity,
             ease: "easeInOut",
           }}
           className="
             mt-2
-            h-2
-            w-2
+            h-2.5
+            w-2.5
             rounded-full
             bg-[var(--color-gold)]
+            shadow-[0_0_14px_rgba(212,175,55,0.65)]
           "
         />
       </div>
 
-      {/* Arrow */}
+      {/* Animated arrow */}
 
       <motion.div
         animate={{
           y: [0, 10, 0],
+          opacity: [0.35, 1, 0.35],
         }}
         transition={{
           duration: 2,
@@ -81,7 +93,7 @@ export default function ScrollIndicator() {
           ease: "easeInOut",
         }}
         className="
-          mt-5
+          mt-6
           text-xl
           text-[var(--color-gold)]
         "

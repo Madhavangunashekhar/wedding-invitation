@@ -1,35 +1,47 @@
 "use client";
 
-import NavLink from "./NavLink";
-
-import useActiveSection from "./useActiveSection";
+import { LayoutGroup } from "framer-motion";
 
 import { navigationItems } from "@/data/navigation";
 
-export default function DesktopNav() {
-  const activeSection =
-    useActiveSection();
+import NavLink from "./NavLink";
 
+interface DesktopNavProps {
+  activeSection: string;
+}
+
+export default function DesktopNav({
+  activeSection,
+}: DesktopNavProps) {
   return (
-    <nav
-      className="
-        hidden
-        items-center
-        gap-10
-        lg:flex
-      "
-    >
-      {navigationItems.map((item) => (
-        <NavLink
-          key={item.href}
-          href={item.href}
-          label={item.label}
-          active={
-            activeSection ===
-            item.href.replace("#", "")
-          }
-        />
-      ))}
-    </nav>
+    <LayoutGroup id="desktop-navigation">
+      <nav
+        aria-label="Primary navigation"
+        className="
+          hidden
+          items-center
+          gap-1
+          lg:flex
+          xl:gap-2
+        "
+      >
+        {navigationItems.map((item) => {
+          const sectionId =
+            item.href.replace("#", "");
+
+          return (
+            <NavLink
+              key={item.href}
+              href={item.href}
+              label={item.label}
+              active={
+                activeSection ===
+                sectionId
+              }
+            />
+          );
+        })}
+      </nav>
+    </LayoutGroup>
   );
 }

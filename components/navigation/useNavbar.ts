@@ -1,52 +1,144 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import {
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
 
 export default function useNavbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const { scrollY } = useScroll();
 
-  const [isVisible, setIsVisible] = useState(true);
-
-  const [isMobileMenuOpen, setIsMobileMenuOpen] =
+  const [isScrolled, setIsScrolled] =
     useState(false);
 
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
+  const [isVisible, setIsVisible] =
+    useState(true);
 
-    function handleScroll() {
-      const currentScrollY = window.scrollY;
+  const [
+    isMobileMenuOpen,
+    setIsMobileMenuOpen,
+  ] = useState(false);
 
-      // Navbar background
-      setIsScrolled(currentScrollY > 50);
+  const accumulatedDelta = useRef(0);
 
-      // Hide while scrolling down
-      if (currentScrollY > lastScrollY && currentScrollY > 120) {
-        setIsVisible(false);
-      } else {
+  const lastDirection = useRef<
+    "up" | "down" | null
+  >(null);
+
+  /*
+   * Track scroll direction without adding another
+   * native window scroll listener.
+   */
+  useMotionValueEvent(
+    scrollY,
+    "change",
+    (currentScrollY) => {
+      const previousScrollY =
+        scrollY.getPrevious() ??
+        currentScrollY;
+
+      const delta =
+        currentScrollY -
+        previousScrollY;
+
+      const nextScrolled =
+        currentScrollY > 50;
+
+      setIsScrolled((current) =>
+        current === nextScrolled
+          ? current
+          : nextScrolled
+      );
+
+      /*
+       * Always keep the navbar visible near the top
+       * or while the mobile menu is open.
+       */
+      if (
+        currentScrollY <= 120 ||
+        isMobileMenuOpen
+      ) {
+        accumulatedDelta.current = 0;
+        lastDirection.current = null;
+
         setIsVisible(true);
+
+        return;
       }
 
-      lastScrollY = currentScrollY;
+      /*
+       * Ignore tiny movement caused by trackpad
+       * vibration or momentum settling.
+       */
+      if (Math.abs(delta) < 0.5) {
+        return;
+      }
+
+      const direction =
+        delta > 0 ? "down" : "up";
+
+      /*
+       * Reset accumulated movement when the
+       * direction changes.
+       */
+      if (
+        direction !==
+        lastDirection.current
+      ) {
+        accumulatedDelta.current = delta;
+      } else {
+        accumulatedDelta.current += delta;
+      }
+
+      lastDirection.current = direction;
+
+      /*
+       * Hide only after enough downward movement.
+       */
+      if (
+        accumulatedDelta.current > 20
+      ) {
+        setIsVisible(false);
+        accumulatedDelta.current = 0;
+      }
+
+      /*
+       * Show slightly faster when scrolling upward.
+       */
+      if (
+        accumulatedDelta.current < -12
+      ) {
+        setIsVisible(true);
+        accumulatedDelta.current = 0;
+      }
     }
+  );
 
-    window.addEventListener(
-      "scroll",
-      handleScroll,
-      { passive: true }
-    );
+  const openMobileMenu =
+    useCallback(() => {
+      setIsMobileMenuOpen(true);
+      setIsVisible(true);
+    }, []);
 
-    return () =>
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
-  }, []);
+  const closeMobileMenu =
+    useCallback(() => {
+      setIsMobileMenuOpen(false);
+    }, []);
 
-  // Close mobile menu on desktop resize
+  /*
+   * Close the menu when switching to desktop.
+   */
   useEffect(() => {
     function handleResize() {
       if (window.innerWidth >= 1024) {
-        setIsMobileMenuOpen(false);
+        closeMobileMenu();
       }
     }
 
@@ -55,34 +147,82 @@ export default function useNavbar() {
       handleResize
     );
 
-    return () =>
+    return () => {
       window.removeEventListener(
         "resize",
         handleResize
       );
-  }, []);
+    };
+  }, [closeMobileMenu]);
 
-  // Lock body scroll when mobile menu is open
+  /*
+   * Close the mobile navigation with Escape.
+   */
   useEffect(() => {
-    document.body.style.overflow =
-      isMobileMenuOpen ? "hidden" : "";
+    if (!isMobileMenuOpen) {
+      return;
+    }
+
+    function handleKeyDown(
+      event: KeyboardEvent
+    ) {
+      if (event.key === "Escape") {
+        closeMobileMenu();
+      }
+    }
+
+    window.addEventListener(
+      "keydown",
+      handleKeyDown
+    );
 
     return () => {
-      document.body.style.overflow = "";
+      window.removeEventListener(
+        "keydown",
+        handleKeyDown
+      );
+    };
+  }, [
+    isMobileMenuOpen,
+    closeMobileMenu,
+  ]);
+
+  /*
+   * Prevent the page behind the mobile menu
+   * from scrolling.
+   */
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      return;
+    }
+
+    const previousBodyOverflow =
+      document.body.style.overflow;
+
+    const previousHtmlOverflow =
+      document.documentElement.style
+        .overflow;
+
+    document.body.style.overflow =
+      "hidden";
+
+    document.documentElement.style.overflow =
+      "hidden";
+
+    return () => {
+      document.body.style.overflow =
+        previousBodyOverflow;
+
+      document.documentElement.style.overflow =
+        previousHtmlOverflow;
     };
   }, [isMobileMenuOpen]);
 
   return {
     isScrolled,
-
     isVisible,
-
     isMobileMenuOpen,
-
-    openMobileMenu: () =>
-      setIsMobileMenuOpen(true),
-
-    closeMobileMenu: () =>
-      setIsMobileMenuOpen(false),
+    openMobileMenu,
+    closeMobileMenu,
   };
 }

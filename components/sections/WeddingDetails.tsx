@@ -28,7 +28,7 @@ export default function WeddingDetails() {
   return (
     <section
       id="details"
-      className="scroll-mt-20 bg-[var(--background-primary)] py-28"
+      className="scroll-mt-24 bg-[var(--background-primary)] py-28"
     >
       <div className="page-container">
 

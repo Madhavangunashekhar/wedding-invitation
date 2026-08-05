@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
-import LenisProvider from "@/lib/lenis";
+
+import "lenis/dist/lenis.css";
 import "./globals.css";
+
+import SmoothScroll from "@/components/providers/SmoothScroll";
+import MotionProvider from "@/components/providers/MotionProvider";
+
+import ScrollProgress from "@/components/effects/ScrollProgress";
+import ScrollRestoration from "@/components/effects/ScrollRestoration";
+import BackToTop from "@/components/effects/BackToTop";
 
 import {
   playfair,
@@ -11,8 +19,11 @@ import {
 } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: "Wedding Invitation",
-  description: "Luxury Christian Wedding Invitation",
+  title:
+    "Pooja & Prasanna | Wedding Invitation",
+
+  description:
+    "Wedding invitation of Pooja M and Prasanna Kumar S on September 4, 2026.",
 };
 
 export default function RootLayout({
@@ -23,19 +34,27 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-      className={`
-        ${playfair.variable}
-        ${poppins.variable}
-        ${cinzel.variable}
-        ${greatVibes.variable}
-        ${cormorant.variable}
-        antialiased
-      `}
->
-  <LenisProvider />
+        className={`
+          ${playfair.variable}
+          ${poppins.variable}
+          ${cinzel.variable}
+          ${greatVibes.variable}
+          ${cormorant.variable}
+          antialiased
+        `}
+      >
+        <MotionProvider>
+          <SmoothScroll>
+            <ScrollRestoration />
 
-  {children}
-</body>
+            <ScrollProgress />
+
+            <BackToTop />
+
+            {children}
+          </SmoothScroll>
+        </MotionProvider>
+      </body>
     </html>
   );
 }
