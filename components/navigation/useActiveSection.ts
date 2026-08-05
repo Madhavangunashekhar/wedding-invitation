@@ -15,9 +15,21 @@ import {
 import { navigationItems } from "@/data/navigation";
 
 const sectionIds = navigationItems.map(
-  (item) =>
-    item.href.replace("#", "")
+  (item) => item.href.replace("#", "")
 );
+
+function findSections(): HTMLElement[] {
+  return sectionIds
+    .map((id) =>
+      document.getElementById(id)
+    )
+    .filter(
+      (
+        section
+      ): section is HTMLElement =>
+        section !== null
+    );
+}
 
 export default function useActiveSection() {
   const { scrollY } = useScroll();
@@ -31,35 +43,63 @@ export default function useActiveSection() {
     HTMLElement[]
   >([]);
 
+  const refreshSections =
+    useCallback(() => {
+      sectionsRef.current =
+        findSections();
+    }, []);
+
   const updateActiveSection =
     useCallback(
       (currentScrollY: number) => {
-        const sections =
-          sectionsRef.current;
-
         if (
-          sections.length === 0 ||
-          typeof window === "undefined"
+          typeof window ===
+          "undefined"
         ) {
           return;
         }
 
         /*
-         * The active marker sits around 35% down
-         * the viewport rather than exactly at
-         * the top of the screen.
+         * Refresh the cached elements when the
+         * invitation flow has mounted new sections.
+         */
+        if (
+          sectionsRef.current.length !==
+          sectionIds.length
+        ) {
+          refreshSections();
+        }
+
+        const sections =
+          sectionsRef.current;
+
+        if (sections.length === 0) {
+          return;
+        }
+
+        /*
+         * Position the active marker around
+         * 35% down the visible viewport.
          */
         const viewportMarker =
           currentScrollY +
           window.innerHeight * 0.35;
 
         let nextSection =
-          sections[0]?.id ?? "hero";
+          sections[0].id;
 
         for (const section of sections) {
+          /*
+           * Convert the viewport-relative position
+           * into an absolute document position.
+           */
+          const sectionTop =
+            section.getBoundingClientRect()
+              .top + currentScrollY;
+
           if (
             viewportMarker >=
-            section.offsetTop - 1
+            sectionTop - 1
           ) {
             nextSection = section.id;
           } else {
@@ -68,8 +108,8 @@ export default function useActiveSection() {
         }
 
         /*
-         * Ensure the final navigation item becomes
-         * active when the page reaches the bottom.
+         * Always activate the final navigation
+         * item when the visitor reaches the bottom.
          */
         const pageBottom =
           currentScrollY +
@@ -102,36 +142,24 @@ export default function useActiveSection() {
               : nextSection
         );
       },
-      []
+      [refreshSections]
     );
 
   useEffect(() => {
-    sectionsRef.current =
-      sectionIds
-        .map((id) =>
-          document.getElementById(id)
-        )
-        .filter(
-          (
-            section
-          ): section is HTMLElement =>
-            section !== null
-        );
+    refreshSections();
 
     const frameId =
-      requestAnimationFrame(() => {
-        updateActiveSection(
-          window.scrollY
-        );
-      });
-
-    function handleResize() {
-      updateActiveSection(
-        window.scrollY
+      window.requestAnimationFrame(
+        () => {
+          updateActiveSection(
+            window.scrollY
+          );
+        }
       );
-    }
 
-    function handleLoad() {
+    function handleLayoutChange() {
+      refreshSections();
+
       updateActiveSection(
         window.scrollY
       );
@@ -139,28 +167,33 @@ export default function useActiveSection() {
 
     window.addEventListener(
       "resize",
-      handleResize
+      handleLayoutChange
     );
 
     window.addEventListener(
       "load",
-      handleLoad
+      handleLayoutChange
     );
 
     return () => {
-      cancelAnimationFrame(frameId);
+      window.cancelAnimationFrame(
+        frameId
+      );
 
       window.removeEventListener(
         "resize",
-        handleResize
+        handleLayoutChange
       );
 
       window.removeEventListener(
         "load",
-        handleLoad
+        handleLayoutChange
       );
     };
-  }, [updateActiveSection]);
+  }, [
+    refreshSections,
+    updateActiveSection,
+  ]);
 
   useMotionValueEvent(
     scrollY,

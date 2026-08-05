@@ -52,20 +52,12 @@ export default function FloatingOrnaments() {
   return (
     <div
       aria-hidden="true"
-      className={`
-          pointer-events-none
-          absolute
-          z-[2]
-          rounded-full
-          blur-[35px]
-          will-change-transform
-          md:blur-[45px]
-          ${
-            index >= 2
-              ? "hidden md:block"
-              : "block"
-          }
-        `}
+      className="
+        pointer-events-none
+        absolute
+        inset-0
+        overflow-hidden
+      "
     >
       {ornaments.map((ornament, index) => {
         const horizontalMovement =
@@ -75,6 +67,11 @@ export default function FloatingOrnaments() {
           index % 2 === 0
             ? [0, 4, -2, 0]
             : [0, -4, 2, 0];
+
+        const responsiveVisibility =
+          index >= 2
+            ? "hidden md:block"
+            : "block";
 
         return (
           <motion.div
@@ -99,13 +96,16 @@ export default function FloatingOrnaments() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="
+            className={`
               pointer-events-none
               absolute
               z-[2]
               rounded-full
+              blur-[35px]
               will-change-transform
-            "
+              md:blur-[45px]
+              ${responsiveVisibility}
+            `}
             style={{
               width: ornament.size,
               height: ornament.size,
@@ -114,7 +114,7 @@ export default function FloatingOrnaments() {
               left: ornament.left,
               right: ornament.right,
               background:
-                "radial-gradient(circle, rgba(212,175,55,0.07), transparent 72%)" 
+                "radial-gradient(circle, rgba(212,175,55,0.07), transparent 72%)",
             }}
           />
         );

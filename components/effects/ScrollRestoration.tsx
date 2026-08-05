@@ -1,37 +1,41 @@
 "use client";
 
 import { useEffect } from "react";
-import { useLenis } from "lenis/react";
+
+import usePageScroll from "@/hooks/usePageScroll";
 
 export default function ScrollRestoration() {
-  const lenis = useLenis();
+  const { scrollTo } =
+    usePageScroll();
 
   useEffect(() => {
-    if (!lenis) {
-      return;
-    }
-
     const previousRestoration =
       window.history.scrollRestoration;
 
     window.history.scrollRestoration =
       "manual";
 
+    /*
+     * Start every invitation visit from
+     * the loading and welcome sequence.
+     */
     const frameId =
       window.requestAnimationFrame(() => {
-        lenis.scrollTo(0, {
+        scrollTo(0, {
           immediate: true,
-          force: true,
+          lock: false,
         });
       });
 
     return () => {
-      window.cancelAnimationFrame(frameId);
+      window.cancelAnimationFrame(
+        frameId
+      );
 
       window.history.scrollRestoration =
         previousRestoration;
     };
-  }, [lenis]);
+  }, [scrollTo]);
 
   return null;
 }

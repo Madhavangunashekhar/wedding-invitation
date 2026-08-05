@@ -8,7 +8,6 @@ import Countdown from "@/components/sections/Countdown";
 import Footer from "@/components/footer/Footer";
 
 import SectionTransition from "@/components/effects/SectionTransition";
-import SectionReveal from "@/components/animations/SectionReveal";
 
 import HeroBackground from "./HeroBackground";
 import HeroContent from "./HeroContent";
@@ -49,9 +48,7 @@ export default function Hero() {
           Wedding Details
       ========================================== */}
 
-      <SectionReveal>
-        <WeddingDetails />
-      </SectionReveal>
+      <WeddingDetails />
 
       {/* ==========================================
           Wedding Details → Timeline
@@ -66,12 +63,7 @@ export default function Hero() {
           Timeline
       ========================================== */}
 
-      <SectionReveal
-        delay={0.05}
-        distance={70}
-      >
-        <Timeline />
-      </SectionReveal>
+      <Timeline />
 
       {/* ==========================================
           Timeline → Countdown
@@ -86,12 +78,7 @@ export default function Hero() {
           Countdown
       ========================================== */}
 
-      <SectionReveal
-        delay={0.05}
-        distance={55}
-      >
-        <Countdown />
-      </SectionReveal>
+      <Countdown />
 
       {/* ==========================================
           Countdown → Footer
@@ -106,12 +93,7 @@ export default function Hero() {
           Footer
       ========================================== */}
 
-      <SectionReveal
-        delay={0}
-        distance={35}
-      >
-        <Footer />
-      </SectionReveal>
+      <Footer />
     </>
   );
 }

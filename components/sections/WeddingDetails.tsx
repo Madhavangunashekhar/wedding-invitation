@@ -178,8 +178,8 @@ export default function WeddingDetails() {
               </Floating>
 
               <blockquote className="mx-auto mt-8 max-w-2xl text-2xl leading-relaxed italic">
-                "Therefore what God has joined together,
-                let no one separate."
+                “Therefore what God has joined together,
+                let no one separate.”
               </blockquote>
 
               <p className="mt-8 uppercase tracking-[0.3em] text-[var(--color-gold)]">

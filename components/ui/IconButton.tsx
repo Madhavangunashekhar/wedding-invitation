@@ -1,18 +1,32 @@
-import { ButtonHTMLAttributes } from "react";
+import type {
+  ButtonHTMLAttributes,
+} from "react";
+
 import { cn } from "@/utils/cn";
 
-interface IconButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {}
+type IconButtonProps =
+  ButtonHTMLAttributes<HTMLButtonElement>;
 
 export default function IconButton({
   className,
+  type = "button",
   ...props
 }: IconButtonProps) {
   return (
     <button
+      type={type}
       {...props}
       className={cn(
-        "flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-lg",
+        `
+          flex
+          h-12
+          w-12
+          items-center
+          justify-center
+          rounded-full
+          bg-white
+          shadow-lg
+        `,
         className
       )}
     />

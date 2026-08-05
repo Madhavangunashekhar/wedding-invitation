@@ -87,7 +87,8 @@ export default function HeroBackground() {
       >
         <motion.div
           style={{
-            scale: reduceMotion ? 1 : glowScale,
+            scale:
+              reduceMotion ? 1 : glowScale,
             background:
               "radial-gradient(circle, rgba(212,175,55,0.18), transparent 72%)",
           }}
@@ -96,7 +97,6 @@ export default function HeroBackground() {
             w-full
             rounded-full
             opacity-40
-            blur-[220px]
             will-change-transform
           "
         />
