@@ -40,7 +40,8 @@ export default function SectionTransition({
   tone = "ivory",
   symbol = "✦",
 }: SectionTransitionProps) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion =
+    useReducedMotion();
 
   return (
     <div
@@ -59,14 +60,17 @@ export default function SectionTransition({
       <motion.div
         initial={
           reduceMotion
-            ? false
+            ? {
+                opacity: 0.06,
+                scale: 1,
+              }
             : {
                 opacity: 0,
                 scale: 0.8,
               }
         }
         whileInView={{
-          opacity: 1,
+          opacity: 0.06,
           scale: 1,
         }}
         viewport={{
@@ -74,37 +78,43 @@ export default function SectionTransition({
           amount: 0.4,
         }}
         transition={{
-          duration: 1,
+          duration:
+            reduceMotion ? 0 : 1,
           ease: luxuryEase,
         }}
         className="
           absolute
           left-1/2
           top-1/2
-          h-24
-          w-72
+          h-20
+          w-64
           -translate-x-1/2
           -translate-y-1/2
           rounded-full
           bg-[var(--color-gold)]
-          opacity-[0.06]
-          blur-[70px]
+          blur-[50px]
+          sm:h-24
+          sm:w-72
+          sm:blur-[70px]
         "
       />
 
-      {/* Animated divider */}
+      {/* Divider */}
 
       <motion.div
         initial={
           reduceMotion
-            ? false
+            ? {
+                opacity: 0.45,
+                scaleX: 1,
+              }
             : {
                 opacity: 0,
                 scaleX: 0,
               }
         }
         whileInView={{
-          opacity: 1,
+          opacity: 0.45,
           scaleX: 1,
         }}
         viewport={{
@@ -112,7 +122,8 @@ export default function SectionTransition({
           amount: 0.5,
         }}
         transition={{
-          duration: 1.1,
+          duration:
+            reduceMotion ? 0 : 1.1,
           ease: luxuryEase,
         }}
         className="
@@ -128,7 +139,6 @@ export default function SectionTransition({
           from-transparent
           via-[var(--color-gold)]
           to-transparent
-          opacity-45
         "
       />
 
@@ -137,7 +147,11 @@ export default function SectionTransition({
       <motion.div
         initial={
           reduceMotion
-            ? false
+            ? {
+                opacity: 1,
+                scale: 1,
+                rotate: 0,
+              }
             : {
                 opacity: 0,
                 scale: 0.7,
@@ -154,8 +168,10 @@ export default function SectionTransition({
           amount: 0.5,
         }}
         transition={{
-          delay: 0.25,
-          duration: 0.8,
+          delay:
+            reduceMotion ? 0 : 0.25,
+          duration:
+            reduceMotion ? 0 : 0.8,
           ease: luxuryEase,
         }}
         className="

@@ -1,55 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useState,
+} from "react";
 
 import { wedding } from "@/data/wedding";
+import {
+  getTimeLeft,
+  type TimeLeft,
+} from "@/lib/countdown";
 
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
-function calculateTimeLeft(): TimeLeft {
-  const difference =
-    new Date(wedding.weddingDate).getTime() - Date.now();
-
-  if (difference <= 0) {
-    return {
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-    };
-  }
-
-  return {
-    days: Math.floor(
-      difference / (1000 * 60 * 60 * 24)
-    ),
-    hours: Math.floor(
-      (difference / (1000 * 60 * 60)) % 24
-    ),
-    minutes: Math.floor(
-      (difference / (1000 * 60)) % 60
-    ),
-    seconds: Math.floor(
-      (difference / 1000) % 60
-    ),
-  };
-}
+const EMPTY_TIME: TimeLeft = {
+  days: 0,
+  hours: 0,
+  minutes: 0,
+  seconds: 0,
+};
 
 export default function useCountdown() {
   const [timeLeft, setTimeLeft] =
-    useState(calculateTimeLeft());
+    useState<TimeLeft>(EMPTY_TIME);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
+    function updateCountdown() {
+      setTimeLeft(
+        getTimeLeft(wedding.weddingDate)
+      );
+    }
 
-    return () => clearInterval(timer);
+    updateCountdown();
+
+    const timer = window.setInterval(
+      updateCountdown,
+      1000
+    );
+
+    return () => {
+      window.clearInterval(timer);
+    };
   }, []);
 
   return timeLeft;

@@ -11,7 +11,7 @@ export const wedding: WeddingData = {
     lastName: "Kumar S",
   },
 
-  weddingDate: "2026-09-04T09:00:00",
+  weddingDate: "2026-09-04T09:00:00+05:30",
 
   ceremony: {
     name: "CSI St. Andrew's Church",

@@ -6,15 +6,16 @@ import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
 } from "framer-motion";
 
-import { useLenis } from "lenis/react";
+import usePageScroll from "@/hooks/usePageScroll";
 
 export default function BackToTop() {
-  const lenis = useLenis();
-  const reduceMotion = useReducedMotion();
+  const {
+    scrollTo,
+    reduceMotion,
+  } = usePageScroll();
 
   const { scrollY } = useScroll();
 
@@ -28,20 +29,17 @@ export default function BackToTop() {
       const nextVisibility =
         latestScrollY > 700;
 
-      setIsVisible((currentVisibility) =>
-        currentVisibility ===
-        nextVisibility
-          ? currentVisibility
-          : nextVisibility
+      setIsVisible(
+        (currentVisibility) =>
+          currentVisibility ===
+          nextVisibility
+            ? currentVisibility
+            : nextVisibility
       );
     }
   );
 
   function handleBackToTop() {
-    /*
-     * Remove any existing section hash so the
-     * URL represents the Hero position.
-     */
     const cleanUrl =
       window.location.pathname +
       window.location.search;
@@ -52,30 +50,9 @@ export default function BackToTop() {
       cleanUrl
     );
 
-    if (lenis) {
-      if (reduceMotion) {
-        lenis.scrollTo(0, {
-          immediate: true,
-          force: true,
-        });
-
-        return;
-      }
-
-      lenis.scrollTo(0, {
-        duration: 1.1,
-        lock: true,
-        force: true,
-      });
-
-      return;
-    }
-
-    window.scrollTo({
-      top: 0,
-      behavior: reduceMotion
-        ? "auto"
-        : "smooth",
+    scrollTo(0, {
+      duration: 1.1,
+      lock: true,
     });
   }
 
@@ -89,7 +66,9 @@ export default function BackToTop() {
           onClick={handleBackToTop}
           initial={
             reduceMotion
-              ? false
+              ? {
+                  opacity: 0,
+                }
               : {
                   opacity: 0,
                   scale: 0.8,
@@ -101,11 +80,17 @@ export default function BackToTop() {
             scale: 1,
             y: 0,
           }}
-          exit={{
-            opacity: 0,
-            scale: 0.85,
-            y: 14,
-          }}
+          exit={
+            reduceMotion
+              ? {
+                  opacity: 0,
+                }
+              : {
+                  opacity: 0,
+                  scale: 0.85,
+                  y: 14,
+                }
+          }
           whileHover={
             reduceMotion
               ? undefined
@@ -114,11 +99,18 @@ export default function BackToTop() {
                   scale: 1.05,
                 }
           }
-          whileTap={{
-            scale: 0.94,
-          }}
+          whileTap={
+            reduceMotion
+              ? undefined
+              : {
+                  scale: 0.94,
+                }
+          }
           transition={{
-            duration: 0.35,
+            duration:
+              reduceMotion
+                ? 0.15
+                : 0.35,
             ease: [
               0.22,
               1,
@@ -177,7 +169,7 @@ export default function BackToTop() {
 
           {/* Arrow */}
 
-          <motion.svg
+          <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
             fill="none"
@@ -202,7 +194,7 @@ export default function BackToTop() {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          </motion.svg>
+          </svg>
 
           {/* Decorative ring */}
 

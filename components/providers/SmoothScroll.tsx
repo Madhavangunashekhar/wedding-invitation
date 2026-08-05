@@ -34,6 +34,7 @@ export default function SmoothScroll({
       root
       options={{
         autoRaf: true,
+        autoToggle: true,
 
         duration: 1.1,
         easing: luxuryEase,

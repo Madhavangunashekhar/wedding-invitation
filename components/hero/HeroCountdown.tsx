@@ -1,64 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { wedding } from "@/data/wedding";
+import useCountdown from "@/hooks/useCountdown";
 
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
+interface CountdownCardProps {
+  value: number;
+  label: string;
 }
 
-export default function HeroCountdown() {
-  const targetDate = new Date(
-    wedding.weddingDate
-  ).getTime();
-
-  const calculateTimeLeft = (): TimeLeft => {
-    const difference = targetDate - new Date().getTime();
-
-    if (difference <= 0) {
-      return {
-        days: 0,
-        hours: 0,
-        minutes: 0,
-        seconds: 0,
-      };
-    }
-
-    return {
-      days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-      hours: Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
-      ),
-      minutes: Math.floor(
-        (difference / (1000 * 60)) % 60
-      ),
-      seconds: Math.floor(
-        (difference / 1000) % 60
-      ),
-    };
-  };
-
-  const [timeLeft, setTimeLeft] =
-    useState<TimeLeft>(calculateTimeLeft());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const CountdownCard = ({
-    value,
-    label,
-  }: {
-    value: number;
-    label: string;
-  }) => (
+function CountdownCard({
+  value,
+  label,
+}: CountdownCardProps) {
+  return (
     <div
       className="
         flex
@@ -98,9 +51,16 @@ export default function HeroCountdown() {
       </span>
     </div>
   );
+}
+
+export default function HeroCountdown() {
+  const timeLeft = useCountdown();
 
   return (
-    <section className="mt-16">
+    <section
+      aria-label="Wedding countdown"
+      className="mt-16"
+    >
       <p
         className="
           mb-8
