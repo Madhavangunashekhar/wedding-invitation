@@ -2,62 +2,123 @@
 
 import { motion } from "framer-motion";
 
-const ornaments = [
+interface Ornament {
+  id: number;
+  size: number;
+  delay: number;
+  duration: number;
+  top?: string;
+  bottom?: string;
+  left?: string;
+  right?: string;
+}
+
+const ornaments: Ornament[] = [
   {
-    size: 160,
+    id: 1,
+    size: 170,
     top: "8%",
     left: "5%",
     delay: 0,
+    duration: 9,
   },
   {
-    size: 100,
-    top: "25%",
+    id: 2,
+    size: 110,
+    top: "24%",
     right: "10%",
-    delay: 1.5,
+    delay: 1.4,
+    duration: 11,
   },
   {
-    size: 130,
-    bottom: "10%",
+    id: 3,
+    size: 140,
+    bottom: "12%",
     left: "12%",
     delay: 2,
+    duration: 10,
   },
   {
-    size: 180,
-    bottom: "5%",
+    id: 4,
+    size: 190,
+    bottom: "6%",
     right: "8%",
     delay: 3,
+    duration: 12,
   },
 ];
 
 export default function FloatingOrnaments() {
   return (
-    <>
-      {ornaments.map((item, index) => (
-        <motion.div
-          key={index}
-          animate={{
-            y: [0, -20, 0],
-            rotate: [0, 5, 0],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 8,
-            delay: item.delay,
-          }}
-          className="absolute z-[1] rounded-full pointer-events-none"
-          style={{
-            width: item.size,
-            height: item.size,
-            top: item.top,
-            bottom: item.bottom,
-            left: item.left,
-            right: item.right,
-            background:
-              "radial-gradient(circle, rgba(212,175,55,.06), transparent 70%)",
-            filter: "blur(40px)",
-          }}
-        />
-      ))}
-    </>
+    <div
+      aria-hidden="true"
+      className={`
+          pointer-events-none
+          absolute
+          z-[2]
+          rounded-full
+          blur-[35px]
+          will-change-transform
+          md:blur-[45px]
+          ${
+            index >= 2
+              ? "hidden md:block"
+              : "block"
+          }
+        `}
+    >
+      {ornaments.map((ornament, index) => {
+        const horizontalMovement =
+          index % 2 === 0 ? 8 : -8;
+
+        const rotation =
+          index % 2 === 0
+            ? [0, 4, -2, 0]
+            : [0, -4, 2, 0];
+
+        return (
+          <motion.div
+            key={ornament.id}
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              x: [
+                0,
+                horizontalMovement,
+                0,
+              ],
+              y: [0, -18, 0],
+              rotate: rotation,
+              opacity: [0.4, 0.7, 0.4],
+              scale: [1, 1.04, 1],
+            }}
+            transition={{
+              delay: ornament.delay,
+              duration: ornament.duration,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="
+              pointer-events-none
+              absolute
+              z-[2]
+              rounded-full
+              will-change-transform
+            "
+            style={{
+              width: ornament.size,
+              height: ornament.size,
+              top: ornament.top,
+              bottom: ornament.bottom,
+              left: ornament.left,
+              right: ornament.right,
+              background:
+                "radial-gradient(circle, rgba(212,175,55,0.07), transparent 72%)" 
+            }}
+          />
+        );
+      })}
+    </div>
   );
 }

@@ -1,14 +1,31 @@
 "use client";
 
-import { motion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 
 import Logo from "./Logo";
 import DesktopNav from "./DesktopNav";
 import MobileNav from "./MobileNav";
 import MobileMenuButton from "./MobileMenuButton";
 import useNavbar from "./useNavbar";
+import useActiveSection from "./useActiveSection";
+
+const luxuryEase = [
+  0.22,
+  1,
+  0.36,
+  1,
+] as const;
 
 export default function Navbar() {
+  const reduceMotion =
+    useReducedMotion();
+
+  const activeSection =
+    useActiveSection();
+
   const {
     isScrolled,
     isVisible,
@@ -17,25 +34,44 @@ export default function Navbar() {
     closeMobileMenu,
   } = useNavbar();
 
+  const showNavbar =
+    isVisible ||
+    isMobileMenuOpen;
+
   return (
     <>
       <motion.header
-        initial={{ y: -100 }}
+        initial={
+          reduceMotion
+            ? false
+            : {
+                y: -100,
+                opacity: 0,
+              }
+        }
         animate={{
-          y: isVisible ? 0 : -100,
+          y: showNavbar ? 0 : -110,
+          opacity: 1,
         }}
-        transition={{
-          type: "spring",
-          stiffness: 260,
-          damping: 30,
-        }}
+        transition={
+          reduceMotion
+            ? {
+                duration: 0,
+              }
+            : {
+                type: "spring",
+                stiffness: 260,
+                damping: 30,
+                mass: 0.75,
+              }
+        }
         className={`
           fixed
-          top-0
           left-0
           right-0
+          top-0
           z-50
-          transition-all
+          transition-[background-color,border-color,box-shadow]
           duration-500
           ease-out
           ${
@@ -43,12 +79,17 @@ export default function Navbar() {
               ? `
                 border-b
                 border-[rgba(212,175,55,0.12)]
-                bg-white/65
-                supports-[backdrop-filter]:bg-white/50
+                bg-white/70
+                shadow-[0_8px_30px_rgba(0,0,0,0.055)]
                 backdrop-blur-xl
-                shadow-[0_8px_30px_rgba(0,0,0,0.06)]
+                supports-[backdrop-filter]:bg-white/55
               `
-              : "bg-transparent"
+              : `
+                border-b
+                border-transparent
+                bg-transparent
+                shadow-none
+              `
           }
         `}
       >
@@ -64,41 +105,92 @@ export default function Navbar() {
           {/* Logo */}
 
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={
+              reduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    y: -10,
+                  }
+            }
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
             transition={{
-              delay: 0.15,
-              duration: 0.6,
+              delay: reduceMotion
+                ? 0
+                : 0.15,
+              duration: reduceMotion
+                ? 0
+                : 0.6,
+              ease: luxuryEase,
             }}
           >
             <Logo />
           </motion.div>
 
-          {/* Desktop Navigation */}
+          {/* Desktop navigation */}
 
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={
+              reduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    y: -10,
+                  }
+            }
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
             transition={{
-              delay: 0.25,
-              duration: 0.6,
+              delay: reduceMotion
+                ? 0
+                : 0.25,
+              duration: reduceMotion
+                ? 0
+                : 0.6,
+              ease: luxuryEase,
             }}
           >
-            <DesktopNav />
+            <DesktopNav
+              activeSection={
+                activeSection
+              }
+            />
           </motion.div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile menu button */}
 
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={
+              reduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    y: -10,
+                  }
+            }
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
             transition={{
-              delay: 0.35,
-              duration: 0.6,
+              delay: reduceMotion
+                ? 0
+                : 0.35,
+              duration: reduceMotion
+                ? 0
+                : 0.6,
+              ease: luxuryEase,
             }}
           >
             <MobileMenuButton
-              isOpen={isMobileMenuOpen}
+              isOpen={
+                isMobileMenuOpen
+              }
               onClick={
                 isMobileMenuOpen
                   ? closeMobileMenu
@@ -109,10 +201,9 @@ export default function Navbar() {
         </div>
       </motion.header>
 
-      {/* Mobile Navigation */}
-
       <MobileNav
         isOpen={isMobileMenuOpen}
+        activeSection={activeSection}
         onClose={closeMobileMenu}
       />
     </>

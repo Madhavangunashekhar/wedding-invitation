@@ -18,10 +18,13 @@
 ========================================================== */
 
 html {
-  scroll-behavior: smooth;
+  width: 100%;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+  scroll-padding-top: 5.5rem;
 }
 
 /* ==========================================================
@@ -31,13 +34,10 @@ html {
 body {
   background: var(--background-primary);
   color: var(--color-charcoal);
-
   font-family: var(--font-body);
-
   line-height: 1.7;
-
-  min-height: 100vh;
-
+  min-height: 100%;
+  width: 100%;
   overflow-x: hidden;
 }
 
@@ -131,22 +131,23 @@ ol {
   outline-offset: 4px;
 }
 
-/* ==========================================================
-   REDUCED MOTION
-========================================================== */
+/* =============================================
+   Reduced Motion Accessibility
+============================================= */
 
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
   }
 
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
 
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
