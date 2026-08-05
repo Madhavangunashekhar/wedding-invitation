@@ -39,6 +39,17 @@ export const metadata: Metadata = {
   applicationName:
     siteConfig.title,
 
+
+  appleWebApp: {
+    capable: true,
+
+    title:
+      siteConfig.shortName,
+
+    statusBarStyle:
+      "default",
+  },
+
   keywords: [
     ...siteConfig.keywords,
   ],
@@ -81,7 +92,7 @@ export const metadata: Metadata = {
   },
 
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
 
     title:
       siteConfig.title,
