@@ -13,7 +13,10 @@ export interface Venue {
 export interface WeddingData {
   bride: Person;
   groom: Person;
+
   weddingDate: string;
+  receptionDate: string;
+
   ceremony: Venue;
   reception: Venue;
 }
