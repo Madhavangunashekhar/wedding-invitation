@@ -25,19 +25,18 @@ function resolveSiteUrl(): URL {
 }
 
 const coupleName =
-  `${wedding.bride.firstName} & ${wedding.groom.firstName}`;
+  `${wedding.groom.firstName} & ${wedding.bride.firstName}`;
 
 export const siteConfig = {
   name: coupleName,
 
-  shortName:
-    `${wedding.bride.firstName} & ${wedding.groom.firstName}`,
+  shortName: coupleName,
 
   title:
     `${coupleName} | Wedding Invitation`,
 
   description:
-    "Join Pooja M. and Prasanna Kumar S. as they celebrate their wedding on September 4, 2026, in KGF, Karnataka.",
+    "Join Prasanna Kumar S. and Pooja M. as they celebrate their wedding on September 4, 2026, in KGF, Karnataka.",
 
   url: resolveSiteUrl(),
 
@@ -50,9 +49,9 @@ export const siteConfig = {
   backgroundColor: "#fffaf3",
 
   keywords: [
-    "Pooja and Prasanna wedding",
-    "Pooja M wedding",
+    "Prasanna and Pooja wedding",
     "Prasanna Kumar S wedding",
+    "Pooja M wedding",
     "wedding invitation",
     "Christian wedding invitation",
     "KGF wedding",

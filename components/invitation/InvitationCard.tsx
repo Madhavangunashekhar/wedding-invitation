@@ -25,7 +25,7 @@ export default function InvitationCard() {
         className="mb-4 text-5xl"
         style={{ fontFamily: "var(--font-script)" }}
       >
-        {wedding.bride.firstName}
+        {wedding.groom.firstName}
       </h2>
 
       <p className="text-xl">&</p>
@@ -34,7 +34,7 @@ export default function InvitationCard() {
         className="mt-4 text-5xl"
         style={{ fontFamily: "var(--font-script)" }}
       >
-        {wedding.groom.firstName}
+        {wedding.bride.firstName}
       </h2>
 
       <p className="mt-10">

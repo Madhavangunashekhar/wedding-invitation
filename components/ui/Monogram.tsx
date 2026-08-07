@@ -1,8 +1,8 @@
 import { wedding } from "@/data/wedding";
 
 export default function Monogram() {
-  const brideInitial = wedding.bride.firstName.charAt(0);
-  const groomInitial = wedding.groom.firstName.charAt(0);
+  const groomInitial = wedding.bride.firstName.charAt(0);
+  const brideInitial = wedding.groom.firstName.charAt(0);
 
   return (
     <div className="flex flex-col items-center">

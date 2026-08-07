@@ -30,7 +30,7 @@ export default function WelcomeScreen({ onOpen }: Props) {
               fontFamily: "var(--font-script)",
             }}
           >
-            {wedding.bride.firstName}
+            {wedding.groom.firstName}
           </div>
 
           <div className="mb-8 text-2xl text-[var(--color-gold)]">
@@ -43,7 +43,7 @@ export default function WelcomeScreen({ onOpen }: Props) {
               fontFamily: "var(--font-script)",
             }}
           >
-            {wedding.groom.firstName}
+            {wedding.bride.firstName}
           </div>
 
           <div className="luxury-divider" />
