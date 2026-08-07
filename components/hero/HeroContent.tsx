@@ -117,7 +117,7 @@ export default function HeroContent() {
               lg:text-9xl
             "
           >
-            {wedding.bride.firstName}
+            {wedding.groom.firstName}
           </h1>
         </motion.div>
       </Reveal>
@@ -163,7 +163,7 @@ export default function HeroContent() {
               lg:text-9xl
             "
           >
-            {wedding.groom.firstName}
+            {wedding.bride.firstName}
           </h1>
         </motion.div>
       </Reveal>

@@ -49,13 +49,13 @@ export default function WeddingDetails() {
                 fontFamily: "var(--font-script)",
               }}
             >
-              {wedding.bride.firstName}
+              {wedding.groom.firstName}
 
               <span className="mx-5 text-[var(--color-gold)]">
                 ❤
               </span>
 
-              {wedding.groom.firstName}
+              {wedding.bride.firstName}
             </h2>
 
             <div className="luxury-divider" />
