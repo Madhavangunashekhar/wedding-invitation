@@ -19,6 +19,8 @@ import {
   cinzel,
   greatVibes,
   cormorant,
+  raleway,
+  pinyonScript,
 } from "@/lib/fonts";
 
 import { siteConfig } from "@/lib/site";
@@ -150,13 +152,15 @@ export default function RootLayout({
     <html lang={siteConfig.language}>
       <body
         className={`
-          ${playfair.variable}
-          ${poppins.variable}
-          ${cinzel.variable}
-          ${greatVibes.variable}
-          ${cormorant.variable}
-          antialiased
-        `}
+            ${playfair.variable}
+            ${poppins.variable}
+            ${cinzel.variable}
+            ${greatVibes.variable}
+            ${cormorant.variable}
+            ${raleway.variable}
+            ${pinyonScript.variable}
+            antialiased
+          `}
       >
         <MotionProvider>
           <SmoothScroll>

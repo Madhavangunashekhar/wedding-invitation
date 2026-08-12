@@ -32,8 +32,23 @@ html {
 ========================================================== */
 
 body {
-  background: var(--background-primary);
-  color: var(--color-charcoal);
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(166, 173, 136, 0.1),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(170, 138, 75, 0.07),
+      transparent 34%
+    ),
+    var(--background-primary);
+
+  color:
+    var(--text-primary);
+
+    
   font-family: var(--font-body);
   line-height: 1.7;
   min-height: 100%;
