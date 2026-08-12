@@ -9,307 +9,385 @@ import {
 
 import { wedding } from "@/data/wedding";
 
-import Reveal from "@/components/animations/Reveal";
-import FadeScale from "@/components/animations/FadeScale";
-import Floating from "@/components/animations/Floating";
-
-import HeroCountdown from "./HeroCountdown";
-import HeroActions from "./HeroActions";
-import ScrollIndicator from "./ScrollIndicator";
-
 export default function HeroContent() {
-  const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
+  const reduceMotion =
+    useReducedMotion();
 
-  /*
-   * Main content moves downward gently while fading.
-   */
-  const contentY = useTransform(
-    scrollY,
-    [0, 900],
-    [0, 108]
-  );
+  const { scrollY } =
+    useScroll();
 
-  const contentOpacity = useTransform(
-    scrollY,
-    [0, 700],
-    [1, 0]
-  );
+  const contentY =
+    useTransform(
+      scrollY,
+      [0, 700],
+      [0, 28]
+    );
 
-  /*
-   * The scroll indicator disappears sooner than
-   * the rest of the Hero content.
-   */
-  const indicatorY = useTransform(
-    scrollY,
-    [0, 350],
-    [0, 80]
-  );
+  const contentOpacity =
+    useTransform(
+      scrollY,
+      [0, 620],
+      [1, 0]
+    );
 
-  const indicatorOpacity = useTransform(
-    scrollY,
-    [0, 350],
-    [1, 0]
-  );
+  const groomName =
+    wedding.groom.firstName;
 
-  const formattedDate = new Date(
-    wedding.weddingDate
-  ).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
+  const brideName =
+    wedding.bride.firstName;
 
   return (
     <motion.section
       style={{
-        y: reduceMotion ? 0 : contentY,
-        opacity: reduceMotion
-          ? 1
-          : contentOpacity,
+        y:
+          reduceMotion
+            ? 0
+            : contentY,
+
+        opacity:
+          reduceMotion
+            ? 1
+            : contentOpacity,
       }}
       className="
-        relative
+        absolute
+        left-1/2
+        top-[20%]
         z-10
-        mx-auto
-        max-w-5xl
+        flex
+        w-[min(68vw,280px)]
+        -translate-x-1/2
+        flex-col
+        items-center
         text-center
-        will-change-transform
       "
     >
       {/* ==========================================
-          Small Heading
+          Invitation Card
       ========================================== */}
 
-      <Reveal>
-        <p
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 14,
+          scale: 0.98,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+          scale: 1,
+        }}
+        transition={{
+          duration: 0.9,
+          ease: [
+            0.16,
+            1,
+            0.3,
+            1,
+          ],
+        }}
+        className="
+          relative
+          flex
+          w-full
+          flex-col
+          items-center
+          rounded-[18px]
+          bg-[rgba(250,248,242,0.55)]
+          px-[clamp(10px,3vw,18px)]
+          py-[clamp(14px,4vw,22px)]
+          text-center
+          backdrop-blur-[10px]
+        "
+      >
+        {/* ==========================================
+            Wedding Label
+        ========================================== */}
+
+        <motion.span
+          initial={{
+            opacity: 0,
+            y: -4,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.16,
+            duration: 0.65,
+          }}
           className="
-            mb-8
+            mb-4
+            inline-block
+            whitespace-nowrap
+            border
+            border-[rgba(184,138,59,0.157)]
+            bg-[rgba(250,248,242,0.50)]
+            px-3
+            py-1
+            text-[7px]
+            font-normal
             uppercase
-            tracking-[0.55em]
-            text-gray-500
+            tracking-[0.4em]
+            text-[rgb(110,82,68)]
           "
+          style={{
+            fontFamily:
+              "var(--font-raleway)",
+          }}
         >
-          Together with their families
-        </p>
-      </Reveal>
+          Wedding
+        </motion.span>
 
-      {/* ==========================================
-          Bride
-      ========================================== */}
+        {/* ==========================================
+            Groom Name
+        ========================================== */}
 
-      <Reveal delay={0.15}>
-        <motion.div
-          whileHover={{
-            scale: 1.02,
+        <motion.h1
+          initial={{
+            opacity: 0,
+            y: 9,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
           }}
           transition={{
-            duration: 0.35,
+            delay: 0.3,
+            duration: 0.75,
+            ease: [
+              0.16,
+              1,
+              0.3,
+              1,
+            ],
           }}
-        >
-          <h1
-            className="
-              font-[var(--font-script)]
-              text-6xl
-              text-gray-800
-              sm:text-7xl
-              md:text-8xl
-              lg:text-9xl
-            "
-          >
-            {wedding.groom.firstName}
-          </h1>
-        </motion.div>
-      </Reveal>
-
-      {/* ==========================================
-          Cross
-      ========================================== */}
-
-      <Reveal delay={0.3}>
-        <Floating duration={6}>
-          <div
-            className="
-              my-5
-              text-5xl
-              text-[var(--color-gold)]
-            "
-          >
-            ✝
-          </div>
-        </Floating>
-      </Reveal>
-
-      {/* ==========================================
-          Groom
-      ========================================== */}
-
-      <Reveal delay={0.45}>
-        <motion.div
-          whileHover={{
-            scale: 1.02,
-          }}
-          transition={{
-            duration: 0.35,
-          }}
-        >
-          <h1
-            className="
-              font-[var(--font-script)]
-              text-6xl
-              text-gray-800
-              sm:text-7xl
-              md:text-8xl
-              lg:text-9xl
-            "
-          >
-            {wedding.bride.firstName}
-          </h1>
-        </motion.div>
-      </Reveal>
-
-      {/* ==========================================
-          Divider
-      ========================================== */}
-
-      <Reveal delay={0.6}>
-        <div
           className="
-            my-12
+            whitespace-nowrap
+          "
+          style={{
+            fontFamily:
+              "var(--font-cinzel)",
+
+            fontWeight: 600,
+
+            letterSpacing:
+              "0.06em",
+
+            fontSize:
+              "clamp(22px, 5.5vw, 32px)",
+
+            color:
+              "rgb(74, 55, 40)",
+
+            lineHeight:
+              1.15,
+
+            margin: 0,
+
+            wordBreak:
+              "keep-all",
+
+            overflowWrap:
+              "normal",
+          }}
+        >
+          {groomName}
+        </motion.h1>
+
+        {/* ==========================================
+            Ampersand Ornament
+        ========================================== */}
+
+        <motion.div
+          initial={{
+            opacity: 0,
+            scale: 0.85,
+          }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+          }}
+          transition={{
+            delay: 0.42,
+            duration: 0.7,
+            ease: [
+              0.16,
+              1,
+              0.3,
+              1,
+            ],
+          }}
+          className="
+            my-[4px]
+            mb-[2px]
             flex
+            w-full
             items-center
             justify-center
-            gap-5
+            gap-[10px]
           "
         >
-          <div
+          {/* Left Line */}
+
+          <span
+            aria-hidden="true"
             className="
               h-px
-              w-24
-              bg-[var(--color-gold)]
+              max-w-[26px]
+              flex-1
+              bg-[rgba(184,138,59,0.396)]
             "
           />
 
-          <div
+          {/* Pinyon Script Ampersand */}
+
+          <span
             className="
-              text-2xl
-              text-[var(--color-gold)]
+              text-[38px]
+              leading-none
+              text-[rgb(184,138,59)]
             "
+            style={{
+              fontFamily:
+                "var(--font-pinyon)",
+            }}
           >
-            ✝
-          </div>
+            &
+          </span>
 
-          <div
+          {/* Right Line */}
+
+          <span
+            aria-hidden="true"
             className="
               h-px
-              w-24
-              bg-[var(--color-gold)]
+              max-w-[26px]
+              flex-1
+              bg-[rgba(184,138,59,0.396)]
             "
           />
-        </div>
-      </Reveal>
+        </motion.div>
 
-      {/* ==========================================
-          Wedding Date
-      ========================================== */}
+        {/* ==========================================
+            Bride Name
+        ========================================== */}
 
-      <Reveal delay={0.75}>
-        <p
+        <motion.h1
+          initial={{
+            opacity: 0,
+            y: 9,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.52,
+            duration: 0.75,
+            ease: [
+              0.16,
+              1,
+              0.3,
+              1,
+            ],
+          }}
           className="
-            text-lg
-            uppercase
-            tracking-[0.45em]
-            text-gray-600
+            whitespace-nowrap
           "
-        >
-          {formattedDate}
-        </p>
-      </Reveal>
-
-      {/* ==========================================
-          Ceremony Information
-      ========================================== */}
-
-      <Reveal delay={0.9}>
-        <motion.div
-          whileHover={{
-            y: -3,
-          }}
-          transition={{
-            duration: 0.3,
-          }}
-          className="mt-8 space-y-2"
-        >
-          <p className="text-2xl font-medium text-gray-700">
-            {wedding.ceremony.name}
-          </p>
-
-          <p className="text-lg text-gray-600">
-            {wedding.ceremony.address},{" "}
-            {wedding.ceremony.city}
-          </p>
-
-          <p className="text-lg text-gray-600">
-            {wedding.ceremony.time}
-          </p>
-        </motion.div>
-      </Reveal>
-
-      {/* ==========================================
-          Hero Countdown
-      ========================================== */}
-
-      <FadeScale delay={1.05}>
-        <motion.div
-          whileHover={{
-            scale: 1.01,
-          }}
-          transition={{
-            duration: 0.3,
-          }}
-        >
-          <HeroCountdown />
-        </motion.div>
-      </FadeScale>
-
-      {/* ==========================================
-          Hero Actions
-      ========================================== */}
-
-      <FadeScale delay={1.2}>
-        <motion.div
-          whileHover={{
-            y: -2,
-          }}
-          transition={{
-            duration: 0.3,
-          }}
-        >
-          <HeroActions />
-        </motion.div>
-      </FadeScale>
-
-      {/* ==========================================
-          Scroll Indicator
-      ========================================== */}
-
-      <FadeScale delay={1.35}>
-        <motion.div
           style={{
-            y: reduceMotion
-              ? 0
-              : indicatorY,
-            opacity: reduceMotion
-              ? 1
-              : indicatorOpacity,
+            fontFamily:
+              "var(--font-cinzel)",
+
+            fontWeight: 600,
+
+            letterSpacing:
+              "0.06em",
+
+            fontSize:
+              "clamp(22px, 5.5vw, 32px)",
+
+            color:
+              "rgb(74, 55, 40)",
+
+            lineHeight:
+              1.15,
+
+            margin: 0,
+
+            wordBreak:
+              "keep-all",
+
+            overflowWrap:
+              "normal",
           }}
-          className="will-change-transform"
         >
-          <Floating duration={5}>
-            <ScrollIndicator />
-          </Floating>
-        </motion.div>
-      </FadeScale>
+          {brideName}
+        </motion.h1>
+
+        {/* ==========================================
+            Date Divider
+        ========================================== */}
+
+        <motion.div
+          initial={{
+            opacity: 0,
+            scaleX: 0,
+          }}
+          animate={{
+            opacity: 1,
+            scaleX: 1,
+          }}
+          transition={{
+            delay: 0.64,
+            duration: 0.65,
+          }}
+          aria-hidden="true"
+          className="
+            mx-auto
+            mb-1
+            mt-2
+            h-px
+            w-8
+            bg-[rgba(184,138,59,0.333)]
+          "
+        />
+
+        {/* ==========================================
+            Wedding Date
+        ========================================== */}
+
+        <motion.p
+          initial={{
+            opacity: 0,
+            y: 4,
+          }}
+          animate={{
+            opacity: 0.65,
+            y: 0,
+          }}
+          transition={{
+            delay: 0.74,
+            duration: 0.65,
+          }}
+          className="
+            m-0
+            whitespace-nowrap
+            text-[8px]
+            font-bold
+            uppercase
+            tracking-[0.22em]
+            text-[rgb(74,55,40)]
+          "
+          style={{
+            fontFamily:
+              "var(--font-raleway)",
+          }}
+        >
+          Friday, September 4, 2026
+        </motion.p>
+      </motion.div>
     </motion.section>
   );
 }

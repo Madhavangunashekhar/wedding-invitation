@@ -12,7 +12,6 @@ type TransitionTone =
 
 interface SectionTransitionProps {
   tone?: TransitionTone;
-  symbol?: "✦" | "✝" | "❤";
 }
 
 const toneClasses: Record<
@@ -38,7 +37,6 @@ const luxuryEase = [
 
 export default function SectionTransition({
   tone = "ivory",
-  symbol = "✦",
 }: SectionTransitionProps) {
   const reduceMotion =
     useReducedMotion();
@@ -55,7 +53,9 @@ export default function SectionTransition({
         ${toneClasses[tone]}
       `}
     >
-      {/* Soft center glow */}
+      {/* ==========================================
+          Soft Center Glow
+      ========================================== */}
 
       <motion.div
         initial={
@@ -79,8 +79,11 @@ export default function SectionTransition({
         }}
         transition={{
           duration:
-            reduceMotion ? 0 : 1,
-          ease: luxuryEase,
+            reduceMotion
+              ? 0
+              : 1,
+          ease:
+            luxuryEase,
         }}
         className="
           absolute
@@ -99,7 +102,9 @@ export default function SectionTransition({
         "
       />
 
-      {/* Divider */}
+      {/* ==========================================
+          Divider Line
+      ========================================== */}
 
       <motion.div
         initial={
@@ -123,8 +128,11 @@ export default function SectionTransition({
         }}
         transition={{
           duration:
-            reduceMotion ? 0 : 1.1,
-          ease: luxuryEase,
+            reduceMotion
+              ? 0
+              : 1.1,
+          ease:
+            luxuryEase,
         }}
         className="
           absolute
@@ -142,7 +150,9 @@ export default function SectionTransition({
         "
       />
 
-      {/* Center ornament */}
+      {/* ==========================================
+          CSS Diamond Ornament
+      ========================================== */}
 
       <motion.div
         initial={
@@ -150,18 +160,18 @@ export default function SectionTransition({
             ? {
                 opacity: 1,
                 scale: 1,
-                rotate: 0,
+                rotate: 45,
               }
             : {
                 opacity: 0,
                 scale: 0.7,
-                rotate: -10,
+                rotate: 20,
               }
         }
         whileInView={{
           opacity: 1,
           scale: 1,
-          rotate: 0,
+          rotate: 45,
         }}
         viewport={{
           once: true,
@@ -169,33 +179,48 @@ export default function SectionTransition({
         }}
         transition={{
           delay:
-            reduceMotion ? 0 : 0.25,
+            reduceMotion
+              ? 0
+              : 0.25,
           duration:
-            reduceMotion ? 0 : 0.8,
-          ease: luxuryEase,
+            reduceMotion
+              ? 0
+              : 0.8,
+          ease:
+            luxuryEase,
         }}
         className="
           absolute
           left-1/2
           top-1/2
-          flex
-          h-9
-          w-9
+          h-3
+          w-3
           -translate-x-1/2
           -translate-y-1/2
-          items-center
-          justify-center
-          rounded-full
           border
-          border-[rgba(212,175,55,0.28)]
+          border-[var(--color-gold)]
           bg-[var(--background-primary)]
-          text-sm
-          text-[var(--color-gold)]
-          shadow-[0_0_24px_rgba(212,175,55,0.15)]
+          shadow-[0_0_20px_rgba(170,138,75,0.16)]
         "
-      >
-        {symbol}
-      </motion.div>
+      />
+
+      {/* Center background cover */}
+
+      <div
+        className="
+          pointer-events-none
+          absolute
+          left-1/2
+          top-1/2
+          -z-10
+          h-8
+          w-8
+          -translate-x-1/2
+          -translate-y-1/2
+          rounded-full
+          bg-[var(--background-primary)]
+        "
+      />
     </div>
   );
 }

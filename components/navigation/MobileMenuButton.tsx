@@ -1,6 +1,9 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import {
+  Menu,
+  X,
+} from "lucide-react";
 
 interface MobileMenuButtonProps {
   isOpen: boolean;
@@ -15,7 +18,9 @@ export default function MobileMenuButton({
     <button
       type="button"
       aria-label={
-        isOpen ? "Close Menu" : "Open Menu"
+        isOpen
+          ? "Close Menu"
+          : "Open Menu"
       }
       onClick={onClick}
       className="
@@ -26,21 +31,32 @@ export default function MobileMenuButton({
         justify-center
         rounded-full
         border
-        border-[rgba(212,175,55,0.25)]
-        bg-white/70
-        text-[var(--color-gold)]
+        border-[rgba(170,138,75,0.28)]
+        bg-[rgba(250,248,241,0.72)]
+        text-[var(--color-gold-deep)]
+        shadow-[0_8px_25px_rgba(76,65,53,0.06)]
         backdrop-blur-xl
+        outline-none
         transition-all
         duration-300
         hover:scale-105
         hover:border-[var(--color-gold)]
+        hover:bg-[rgba(250,248,241,0.92)]
+        focus-visible:ring-2
+        focus-visible:ring-[var(--color-gold)]
         lg:hidden
       "
     >
       {isOpen ? (
-        <X size={22} />
+        <X
+          size={21}
+          strokeWidth={1.7}
+        />
       ) : (
-        <Menu size={22} />
+        <Menu
+          size={21}
+          strokeWidth={1.7}
+        />
       )}
     </button>
   );

@@ -21,6 +21,10 @@ export const navigationItems: NavigationItem[] = [
     label: "Countdown",
   },
   {
+    href: "#venue",
+    label: "Venue",
+  },
+  {
     href: "#footer",
     label: "Thank You",
   },

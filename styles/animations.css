@@ -171,3 +171,255 @@
   }
 
 }
+/* ==========================================
+   Falling Botanical Petals
+========================================== */
+
+.botanical-petal {
+  animation-name: botanical-petal-fall;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes botanical-petal-fall {
+  0% {
+    transform:
+      translate3d(0, -30px, 0)
+      rotate(0deg);
+
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.72;
+  }
+
+  55% {
+    opacity: 0.62;
+  }
+
+  100% {
+    transform:
+      translate3d(
+        var(--petal-drift),
+        110svh,
+        0
+      )
+      rotate(
+        var(--petal-rotate)
+      );
+
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   Botanical Butterflies
+========================================== */
+
+.butterfly-flight-one {
+  animation:
+    butterfly-flight-one
+    27s
+    ease-in-out
+    infinite;
+}
+
+.butterfly-flight-two {
+  animation:
+    butterfly-flight-two
+    31s
+    ease-in-out
+    4s
+    infinite;
+}
+
+@keyframes butterfly-flight-one {
+  0% {
+    transform:
+      translate(0, 0)
+      rotate(3deg);
+  }
+
+  15% {
+    transform:
+      translate(7vw, -4vh)
+      rotate(6deg);
+  }
+
+  30% {
+    transform:
+      translate(15vw, -3vh)
+      rotate(2deg);
+  }
+
+  45% {
+    transform:
+      translate(18vw, 3vh)
+      rotate(-4deg);
+  }
+
+  60% {
+    transform:
+      translate(10vw, 8vh)
+      rotate(-6deg);
+  }
+
+  75% {
+    transform:
+      translate(1vw, 6vh)
+      rotate(-1deg);
+  }
+
+  90% {
+    transform:
+      translate(-4vw, 1vh)
+      rotate(3deg);
+  }
+
+  100% {
+    transform:
+      translate(0, 0)
+      rotate(3deg);
+  }
+}
+
+@keyframes butterfly-flight-two {
+  0% {
+    transform:
+      translate(0, 0)
+      rotate(-3deg);
+  }
+
+  15% {
+    transform:
+      translate(-7vw, 3vh)
+      rotate(-7deg);
+  }
+
+  30% {
+    transform:
+      translate(-16vw, 4vh)
+      rotate(-2deg);
+  }
+
+  45% {
+    transform:
+      translate(-20vw, -2vh)
+      rotate(4deg);
+  }
+
+  60% {
+    transform:
+      translate(-13vw, -7vh)
+      rotate(6deg);
+  }
+
+  75% {
+    transform:
+      translate(-4vw, -5vh)
+      rotate(2deg);
+  }
+
+  90% {
+    transform:
+      translate(3vw, -1vh)
+      rotate(-3deg);
+  }
+
+  100% {
+    transform:
+      translate(0, 0)
+      rotate(-3deg);
+  }
+}
+
+.butterfly-wing-left,
+.butterfly-wing-right {
+  animation-name:
+    butterfly-wing-flap;
+
+  animation-timing-function:
+    ease-in-out;
+
+  animation-iteration-count:
+    infinite;
+
+  transform-box:
+    fill-box;
+}
+
+.butterfly-wing-left {
+  transform-origin:
+    right center;
+}
+
+.butterfly-wing-right {
+  transform-origin:
+    left center;
+
+  animation-delay:
+    0.04s;
+}
+
+@keyframes butterfly-wing-flap {
+  0%,
+  100% {
+    transform:
+      scaleX(1);
+  }
+
+  50% {
+    transform:
+      scaleX(0.12);
+  }
+}
+
+/* ==========================================
+   Hero Scroll Chevrons
+========================================== */
+
+.hero-scroll-chevron {
+  opacity: 0;
+
+  animation:
+    hero-chevron-cascade
+    1.7s
+    ease-in-out
+    infinite;
+}
+
+.hero-scroll-chevron:nth-child(2) {
+  animation-delay:
+    0.24s;
+}
+
+.hero-scroll-chevron:nth-child(3) {
+  animation-delay:
+    0.48s;
+}
+
+@keyframes hero-chevron-cascade {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(-3px);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(7px);
+  }
+}

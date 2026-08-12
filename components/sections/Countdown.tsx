@@ -1,327 +1,906 @@
 "use client";
 
-import { motion } from "framer-motion";
+import {
+  CalendarPlus,
+} from "lucide-react";
+
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 
 import FadeUp from "@/components/animations/FadeUp";
-import Particles from "@/components/effects/Particles";
+
 import useCountdown from "@/hooks/useCountdown";
-import { countdownContent } from "@/data/countdown";
+
+import {
+  countdownContent,
+} from "@/data/countdown";
+
+import {
+  wedding,
+} from "@/data/wedding";
+
+/* ==========================================
+   ICS Helpers
+========================================== */
+
+function formatIcsUtc(
+  date: Date
+) {
+  return date
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(
+      /\.\d{3}Z$/,
+      "Z"
+    );
+}
+
+function escapeIcsText(
+  value: string
+) {
+  return value
+    .replace(
+      /\\/g,
+      "\\\\"
+    )
+    .replace(
+      /;/g,
+      "\\;"
+    )
+    .replace(
+      /,/g,
+      "\\,"
+    )
+    .replace(
+      /\n/g,
+      "\\n"
+    );
+}
 
 export default function Countdown() {
-  const time = useCountdown();
+  const time =
+    useCountdown();
+
+  const reduceMotion =
+    useReducedMotion();
+
+  const groomName =
+    wedding.groom.firstName;
+
+  const brideName =
+    wedding.bride.firstName;
 
   const items = [
     {
-      label: countdownContent.labels[0],
+      label:
+        countdownContent
+          .labels[0],
       value: time.days,
     },
     {
-      label: countdownContent.labels[1],
+      label:
+        countdownContent
+          .labels[1],
       value: time.hours,
     },
     {
-      label: countdownContent.labels[2],
-      value: time.minutes,
+      label:
+        countdownContent
+          .labels[2],
+      value:
+        time.minutes,
     },
     {
-      label: countdownContent.labels[3],
-      value: time.seconds,
+      label:
+        countdownContent
+          .labels[3],
+      value:
+        time.seconds,
     },
   ];
+
+  /* ==========================================
+     Save Date Calendar
+  ========================================== */
+
+  function handleSaveDate() {
+    const ceremonyStart =
+      new Date(
+        wedding.weddingDate
+      );
+
+    const ceremonyEnd =
+      new Date(
+        ceremonyStart.getTime() +
+          2 *
+            60 *
+            60 *
+            1000
+      );
+
+    const receptionStart =
+      new Date(
+        wedding.receptionDate
+      );
+
+    const receptionEnd =
+      new Date(
+        receptionStart.getTime() +
+          3 *
+            60 *
+            60 *
+            1000
+      );
+
+    const now =
+      formatIcsUtc(
+        new Date()
+      );
+
+    const ceremonyLocation =
+      `${wedding.ceremony.name}, ` +
+      `${wedding.ceremony.address}, ` +
+      `${wedding.ceremony.city}`;
+
+    const receptionLocation =
+      `${wedding.reception.name}, ` +
+      `${wedding.reception.address}, ` +
+      `${wedding.reception.city}`;
+
+    const calendarContent = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Prasanna & Pooja Wedding//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+
+      /* Wedding Ceremony */
+
+      "BEGIN:VEVENT",
+      "UID:20260904-wedding-ceremony@prasanna-pooja-wedding",
+      `DTSTAMP:${now}`,
+      `DTSTART:${formatIcsUtc(
+        ceremonyStart
+      )}`,
+      `DTEND:${formatIcsUtc(
+        ceremonyEnd
+      )}`,
+      `SUMMARY:${escapeIcsText(
+        `${groomName} & ${brideName} Wedding Ceremony`
+      )}`,
+      `LOCATION:${escapeIcsText(
+        ceremonyLocation
+      )}`,
+      `DESCRIPTION:${escapeIcsText(
+        `Join us for the wedding ceremony of ${groomName} & ${brideName}.`
+      )}`,
+      "END:VEVENT",
+
+      /* Wedding Reception */
+
+      "BEGIN:VEVENT",
+      "UID:20260904-wedding-reception@prasanna-pooja-wedding",
+      `DTSTAMP:${now}`,
+      `DTSTART:${formatIcsUtc(
+        receptionStart
+      )}`,
+      `DTEND:${formatIcsUtc(
+        receptionEnd
+      )}`,
+      `SUMMARY:${escapeIcsText(
+        `${groomName} & ${brideName} Wedding Reception`
+      )}`,
+      `LOCATION:${escapeIcsText(
+        receptionLocation
+      )}`,
+      `DESCRIPTION:${escapeIcsText(
+        `Celebrate the wedding reception of ${groomName} & ${brideName}.`
+      )}`,
+      "END:VEVENT",
+
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob =
+      new Blob(
+        [
+          calendarContent,
+        ],
+        {
+          type: "text/calendar;charset=utf-8",
+        }
+      );
+
+    const url =
+      URL.createObjectURL(
+        blob
+      );
+
+    const link =
+      document.createElement(
+        "a"
+      );
+
+    link.href = url;
+
+    link.download =
+      "prasanna-pooja-wedding.ics";
+
+    document.body.appendChild(
+      link
+    );
+
+    link.click();
+
+    document.body.removeChild(
+      link
+    );
+
+    URL.revokeObjectURL(
+      url
+    );
+  }
 
   return (
     <section
       id="countdown"
       className="
         relative
-        overflow-hidden
-        bg-[var(--background-primary)]
-        py-36
         scroll-mt-24
+        overflow-hidden
+        bg-[var(--background-warm)]
+        py-24
+        sm:py-28
+        lg:py-32
       "
     >
-      {/* ========================================
-          Luxury Background
-      ======================================== */}
+      {/* ==========================================
+          Botanical Background
+      ========================================== */}
 
-      <div className="absolute inset-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute
+          inset-0
+        "
+      >
+        {/* Sage top-left */}
 
-        <Particles />
+        <div
+          className="
+            absolute
+            -left-40
+            -top-36
+            h-[500px]
+            w-[500px]
+            rounded-full
+            bg-[rgba(166,173,136,0.15)]
+            blur-[145px]
+          "
+        />
 
-        {/* Center Glow */}
+        {/* Gold right */}
+
+        <div
+          className="
+            absolute
+            -right-40
+            top-[28%]
+            h-[500px]
+            w-[500px]
+            rounded-full
+            bg-[rgba(170,138,75,0.09)]
+            blur-[150px]
+          "
+        />
+
+        {/* Sage bottom */}
+
+        <div
+          className="
+            absolute
+            -bottom-52
+            left-[30%]
+            h-[560px]
+            w-[560px]
+            rounded-full
+            bg-[rgba(133,141,105,0.10)]
+            blur-[160px]
+          "
+        />
+
+        {/* Center paper glow */}
 
         <div
           className="
             absolute
             left-1/2
-            top-1/2
-            h-[900px]
-            w-[900px]
+            top-[32%]
+            h-[720px]
+            w-[720px]
             -translate-x-1/2
-            -translate-y-1/2
             rounded-full
-            bg-[var(--color-gold)]
-            opacity-[0.06]
-            blur-[220px]
+            bg-[rgba(255,253,247,0.38)]
+            blur-[120px]
           "
         />
-
-        {/* Top Left */}
-
-        <div
-          className="
-            absolute
-            top-0
-            left-0
-            h-[450px]
-            w-[450px]
-            rounded-full
-            bg-[var(--color-gold)]
-            opacity-[0.05]
-            blur-[180px]
-          "
-        />
-
-        {/* Bottom Right */}
-
-        <div
-          className="
-            absolute
-            bottom-0
-            right-0
-            h-[500px]
-            w-[500px]
-            rounded-full
-            bg-yellow-200
-            opacity-[0.05]
-            blur-[200px]
-          "
-        />
-
-        {/* Radial Overlay */}
-
-        <div
-          className="
-            absolute
-            inset-0
-            bg-[radial-gradient(circle_at_top,rgba(212,175,55,.08),transparent_65%)]
-          "
-        />
-
       </div>
 
-      <div className="page-container relative z-10">
-
-        {/* ========================================
-            Heading
-        ======================================== */}
+      <div
+        className="
+          page-container
+          relative
+          z-10
+        "
+      >
+        {/* ==========================================
+            Save The Date
+        ========================================== */}
 
         <FadeUp>
+          <div
+            className="
+              mx-auto
+              max-w-3xl
+              text-center
+            "
+          >
+            {/* Cross */}
 
-          <div className="mx-auto max-w-3xl text-center">
+            <div
+              aria-hidden="true"
+              className="
+                relative
+                mx-auto
+                mb-7
+                flex
+                h-9
+                w-7
+                items-center
+                justify-center
+              "
+            >
+              <span
+                className="
+                  absolute
+                  h-9
+                  w-[2px]
+                  rounded-full
+                  bg-[var(--color-gold)]
+                "
+              />
 
-            <p className="uppercase tracking-[0.45em] text-gray-500">
-              {countdownContent.badge}
+              <span
+                className="
+                  absolute
+                  top-[10px]
+                  h-[2px]
+                  w-6
+                  rounded-full
+                  bg-[var(--color-gold)]
+                "
+              />
+            </div>
+
+            {/* Save Date Label */}
+
+            <p
+              className="
+                text-[0.7rem]
+                font-semibold
+                uppercase
+                tracking-[0.42em]
+                text-[var(--color-olive-deep)]
+                sm:text-xs
+                sm:tracking-[0.55em]
+              "
+            >
+              Save The Date
             </p>
+
+            {/* Couple */}
 
             <h2
-              className="mt-6 text-5xl md:text-6xl"
+              className="
+                mt-8
+                text-[3.8rem]
+                leading-[1.02]
+                text-[var(--color-brown)]
+                sm:text-6xl
+                md:text-7xl
+                lg:text-[5.3rem]
+              "
               style={{
-                fontFamily: "var(--font-script)",
+                fontFamily:
+                  "var(--font-script)",
               }}
             >
-              {countdownContent.title}
-
-              <span className="mx-4 text-[var(--color-gold)]">
-                {countdownContent.highlight}
-              </span>
-
-            </h2>
-
-            <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-gray-600">
-              {countdownContent.description}
-            </p>
-
-            <div className="luxury-divider" />
-
-          </div>
-
-        </FadeUp>
-
-        {/* ========================================
-            Countdown Cards
-        ======================================== */}
-
-        <div className="mt-24 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-
-          {items.map((item, index) => (
-
-            <FadeUp
-              key={item.label}
-              delay={0.15 * (index + 1)}
-            >
-
-              <motion.div
-                whileHover={{
-                  y: -10,
-                  scale: 1.03,
-                }}
-                transition={{
-                  duration: 0.35,
-                }}
+              {groomName}
+              <span
                 className="
-                  group
-                  relative
-                  overflow-hidden
-                  rounded-[34px]
-                  border
-                  border-[rgba(212,175,55,.25)]
-                  bg-white/65
-                  p-10
-                  text-center
-                  backdrop-blur-2xl
-                  shadow-[0_30px_80px_rgba(0,0,0,.08)]
-                  transition-all
-                  duration-500
-                  before:absolute
-                  before:inset-0
-                  before:rounded-[34px]
-                  before:border
-                  before:border-white/40
-                  before:pointer-events-none
-                  hover:-translate-y-3
-                  hover:shadow-[0_40px_100px_rgba(212,175,55,.18)]
+                  mx-3
+                  inline-block
+                  text-[0.52em]
+                  text-[var(--color-gold)]
+                  sm:mx-5
                 "
               >
+                &
+              </span>
+              {brideName}
+            </h2>
 
-                {/* Hover Glow */}
+            {/* Wedding Date */}
 
-                <div
+            <p
+              className="
+                mt-8
+                text-sm
+                font-semibold
+                tracking-[0.34em]
+                text-[var(--color-brown)]
+                sm:text-base
+                sm:tracking-[0.46em]
+              "
+            >
+              04 • 09 •
+              2026
+            </p>
+
+            {/* Divider */}
+
+            <div
+              className="
+                mx-auto
+                mt-8
+                flex
+                items-center
+                justify-center
+                gap-4
+              "
+            >
+              <span
+                className="
+                  h-px
+                  w-16
+                  bg-gradient-to-r
+                  from-transparent
+                  to-[var(--color-gold)]
+                  sm:w-24
+                "
+              />
+
+              <span
+                className="
+                  h-1.5
+                  w-1.5
+                  rotate-45
+                  border
+                  border-[var(--color-gold)]
+                "
+              />
+
+              <span
+                className="
+                  h-px
+                  w-16
+                  bg-gradient-to-l
+                  from-transparent
+                  to-[var(--color-gold)]
+                  sm:w-24
+                "
+              />
+            </div>
+
+            {/* Add to Calendar */}
+
+            <motion.button
+              type="button"
+              onClick={
+                handleSaveDate
+              }
+              whileHover={
+                reduceMotion
+                  ? undefined
+                  : {
+                      y: -4,
+                      scale:
+                        1.02,
+                    }
+              }
+              whileTap={{
+                scale:
+                  reduceMotion
+                    ? 1
+                    : 0.97,
+              }}
+              transition={{
+                duration:
+                  0.25,
+              }}
+              className="
+                group
+                relative
+                mt-9
+                inline-flex
+                items-center
+                justify-center
+                gap-3
+                overflow-hidden
+                rounded-full
+                border
+                border-[rgba(170,138,75,0.45)]
+                bg-[rgba(250,248,241,0.74)]
+                px-7
+                py-3.5
+                text-[0.68rem]
+                font-semibold
+                uppercase
+                tracking-[0.24em]
+                text-[var(--color-gold-deep)]
+                shadow-[0_16px_40px_rgba(76,65,53,0.08)]
+                backdrop-blur-xl
+                transition-all
+                duration-300
+                hover:border-[var(--color-gold)]
+                hover:bg-[rgba(250,248,241,0.92)]
+                hover:shadow-[0_20px_50px_rgba(170,138,75,0.15)]
+                sm:text-xs
+              "
+            >
+              <CalendarPlus
+                size={17}
+                strokeWidth={
+                  1.7
+                }
+              />
+
+              <span>
+                Add to
+                Calendar
+              </span>
+            </motion.button>
+          </div>
+        </FadeUp>
+
+        {/* ==========================================
+            Countdown Heading
+        ========================================== */}
+
+        <FadeUp
+          delay={0.15}
+        >
+          <div
+            className="
+              mx-auto
+              mt-20
+              max-w-2xl
+              text-center
+              sm:mt-24
+            "
+          >
+            <p
+              className="
+                text-[0.66rem]
+                font-medium
+                uppercase
+                tracking-[0.34em]
+                text-[var(--color-olive)]
+                sm:text-xs
+                sm:tracking-[0.44em]
+              "
+            >
+              Wedding
+              Countdown
+            </p>
+
+            <h3
+              className="
+                mt-5
+                text-4xl
+                text-[var(--color-brown)]
+                sm:text-5xl
+              "
+              style={{
+                fontFamily:
+                  "var(--font-heading)",
+              }}
+            >
+              Until We Say
+              <span
+                className="
+                  ml-3
+                  text-[var(--color-gold)]
+                "
+              >
+                “I Do”
+              </span>
+            </h3>
+
+            <p
+              className="
+                mx-auto
+                mt-6
+                max-w-xl
+                text-sm
+                leading-7
+                text-[var(--text-secondary)]
+                sm:text-base
+              "
+            >
+              Counting down
+              every beautiful
+              moment until our
+              wedding day.
+            </p>
+          </div>
+        </FadeUp>
+
+        {/* ==========================================
+            Countdown Numbers
+        ========================================== */}
+
+        <div
+          className="
+            mx-auto
+            mt-12
+            grid
+            max-w-5xl
+            grid-cols-2
+            gap-4
+            sm:mt-16
+            sm:gap-6
+            lg:grid-cols-4
+          "
+        >
+          {items.map(
+            (
+              item,
+              index
+            ) => (
+              <FadeUp
+                key={
+                  item.label
+                }
+                delay={
+                  0.1 *
+                  (index +
+                    1)
+                }
+              >
+                <motion.div
+                  whileHover={
+                    reduceMotion
+                      ? undefined
+                      : {
+                          y: -6,
+                          scale:
+                            1.015,
+                        }
+                  }
+                  transition={{
+                    duration:
+                      0.3,
+                  }}
                   className="
-                    absolute
-                    inset-0
-                    rounded-[34px]
-                    opacity-0
-                    transition-opacity
-                    duration-500
-                    group-hover:opacity-100
-                    bg-[radial-gradient(circle_at_center,rgba(212,175,55,.08),transparent_70%)]
-                  "
-                />
-
-                {/* Shine Sweep */}
-
-                <div
-                  className="
-                    absolute
-                    inset-0
+                    group
+                    relative
                     overflow-hidden
-                    rounded-[34px]
+                    rounded-[26px]
+                    border
+                    border-[rgba(170,138,75,0.20)]
+                    bg-[rgba(252,250,243,0.75)]
+                    px-3
+                    py-8
+                    text-center
+                    shadow-[0_18px_55px_rgba(76,65,53,0.07)]
+                    backdrop-blur-xl
+                    transition-all
+                    duration-500
+                    hover:border-[rgba(170,138,75,0.36)]
+                    hover:shadow-[0_24px_65px_rgba(86,96,67,0.12)]
+                    sm:rounded-[30px]
+                    sm:px-5
+                    sm:py-10
                   "
                 >
+                  {/* Sage glow */}
 
                   <div
+                    aria-hidden="true"
                     className="
+                      pointer-events-none
                       absolute
-                      left-[-150%]
-                      top-0
-                      h-full
-                      w-[60%]
-                      rotate-12
-                      bg-white/30
-                      blur-xl
+                      -right-12
+                      -top-12
+                      h-32
+                      w-32
+                      rounded-full
+                      bg-[rgba(166,173,136,0.11)]
+                      blur-[50px]
                       transition-all
-                      duration-700
-                      group-hover:left-[140%]
+                      duration-500
+                      group-hover:bg-[rgba(166,173,136,0.18)]
                     "
                   />
 
-                </div>
+                  {/* Inner edge */}
 
-                {/* Number */}
+                  <div
+                    aria-hidden="true"
+                    className="
+                      pointer-events-none
+                      absolute
+                      inset-[1px]
+                      rounded-[25px]
+                      border
+                      border-white/40
+                      sm:rounded-[29px]
+                    "
+                  />
 
-                <motion.p
-                  key={item.value}
-                  initial={{
-                    opacity: 0,
-                    scale: 0.85,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
-                  transition={{
-                    duration: 0.35,
-                  }}
-                  className="
-                    relative
-                    text-6xl
-                    font-bold
-                    tracking-tight
-                    text-[var(--color-gold)]
-                  "
-                >
-                  {String(item.value).padStart(2, "0")}
-                </motion.p>
+                  {/* Number */}
 
-                {/* Label */}
+                  <motion.p
+                    key={
+                      item.value
+                    }
+                    initial={{
+                      opacity: 0,
+                      y: 5,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    transition={{
+                      duration:
+                        0.25,
+                    }}
+                    className="
+                      relative
+                      z-10
+                      text-4xl
+                      font-medium
+                      tabular-nums
+                      tracking-tight
+                      text-[var(--color-gold-deep)]
+                      sm:text-5xl
+                      lg:text-6xl
+                    "
+                    style={{
+                      fontFamily:
+                        "var(--font-heading)",
+                    }}
+                  >
+                    {String(
+                      item.value
+                    ).padStart(
+                      2,
+                      "0"
+                    )}
+                  </motion.p>
 
-                <p
-                  className="
-                    relative
-                    mt-5
-                    text-sm
-                    uppercase
-                    tracking-[0.35em]
-                    text-gray-500
-                  "
-                >
-                  {item.label}
-                </p>
+                  {/* Label */}
 
-              </motion.div>
-
-            </FadeUp>
-
-          ))}
-
+                  <p
+                    className="
+                      relative
+                      z-10
+                      mt-4
+                      text-[0.58rem]
+                      font-semibold
+                      uppercase
+                      tracking-[0.24em]
+                      text-[var(--color-olive)]
+                      sm:text-[0.66rem]
+                      sm:tracking-[0.30em]
+                    "
+                  >
+                    {item.label}
+                  </p>
+                </motion.div>
+              </FadeUp>
+            )
+          )}
         </div>
 
-        {/* ========================================
-            Bottom Message
-        ======================================== */}
+        {/* ==========================================
+            Closing Blessing
+        ========================================== */}
 
-        <FadeUp delay={0.8}>
-
-          <div className="mt-24 text-center">
+        <FadeUp
+          delay={0.65}
+        >
+          <div
+            className="
+              mx-auto
+              mt-16
+              max-w-2xl
+              text-center
+              sm:mt-20
+            "
+          >
+            {/* Cross */}
 
             <motion.div
-              animate={{
-                y: [0, -6, 0],
-              }}
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      y: [
+                        0,
+                        -4,
+                        0,
+                      ],
+                    }
+              }
               transition={{
                 duration: 3,
-                repeat: Infinity,
+                repeat:
+                  Infinity,
+                ease:
+                  "easeInOut",
               }}
-              className="mb-6 text-4xl text-[var(--color-gold)]"
+              aria-hidden="true"
+              className="
+                relative
+                mx-auto
+                flex
+                h-8
+                w-6
+                items-center
+                justify-center
+              "
             >
-              ✝
+              <span
+                className="
+                  absolute
+                  h-8
+                  w-[1.5px]
+                  rounded-full
+                  bg-[var(--color-gold)]
+                "
+              />
+
+              <span
+                className="
+                  absolute
+                  top-[9px]
+                  h-[1.5px]
+                  w-5
+                  rounded-full
+                  bg-[var(--color-gold)]
+                "
+              />
             </motion.div>
 
             <p
-              className="mx-auto max-w-2xl text-xl italic text-gray-600"
+              className="
+                mt-6
+                text-lg
+                leading-8
+                italic
+                text-[var(--color-brown)]
+                sm:text-xl
+              "
               style={{
-                fontFamily: "var(--font-script)",
+                fontFamily:
+                  "var(--font-editorial)",
               }}
             >
-              Every passing moment brings us closer to the day God joins our
+              Every passing
+              moment brings us
+              closer to the day
+              God joins our
               hearts forever.
             </p>
-
           </div>
-
         </FadeUp>
-
       </div>
     </section>
   );

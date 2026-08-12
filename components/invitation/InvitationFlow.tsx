@@ -1,54 +1,91 @@
 "use client";
 
-import { useState } from "react";
+import {
+  useState,
+} from "react";
 
-import LuxuryLoader from "../loader/LuxuryLoader";
-import WelcomeScreen from "./WelcomeScreen";
-import Envelope from "./Envelope";
-import Hero from "../hero/Hero";
+import {
+  AnimatePresence,
+  motion,
+} from "framer-motion";
+
+import Hero from "@/components/hero/Hero";
+import WelcomeScreen from "@/components/invitation/WelcomeScreen";
 
 type Stage =
-  | "loading"
   | "welcome"
-  | "envelope"
   | "hero";
 
 export default function InvitationFlow() {
-  const [stage, setStage] =
-    useState<Stage>("loading");
+  const [
+    stage,
+    setStage,
+  ] = useState<Stage>(
+    "welcome"
+  );
 
-  switch (stage) {
-    case "loading":
-      return (
-        <LuxuryLoader
-          onComplete={() =>
-            setStage("welcome")
-          }
-        />
-      );
+  return (
+    <AnimatePresence
+      mode="wait"
+      initial={false}
+    >
+      {stage ===
+        "welcome" && (
+        <motion.div
+          key="welcome"
+          initial={{
+            opacity: 1,
+          }}
+          exit={{
+            opacity: 0,
+            scale: 1.035,
+            filter:
+              "blur(5px)",
+          }}
+          transition={{
+            duration: 0.9,
+            ease: [
+              0.16,
+              1,
+              0.3,
+              1,
+            ],
+          }}
+        >
+          <WelcomeScreen
+            onOpen={() =>
+              setStage(
+                "hero"
+              )
+            }
+          />
+        </motion.div>
+      )}
 
-    case "welcome":
-      return (
-        <WelcomeScreen
-          onOpen={() =>
-            setStage("envelope")
-          }
-        />
-      );
-
-    case "envelope":
-      return (
-        <Envelope
-          onComplete={() =>
-            setStage("hero")
-          }
-        />
-      );
-
-    case "hero":
-      return <Hero />;
-
-    default:
-      return null;
-  }
+      {stage === "hero" && (
+        <motion.div
+          key="hero"
+          initial={{
+            opacity: 0,
+            scale: 1.01,
+          }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+          }}
+          transition={{
+            duration: 1,
+            ease: [
+              0.16,
+              1,
+              0.3,
+              1,
+            ],
+          }}
+        >
+          <Hero />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }

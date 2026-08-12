@@ -1,7 +1,14 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
+
+import {
+  ReactNode,
+} from "react";
+
 import clsx from "clsx";
 
 interface InfoCardProps {
@@ -13,72 +20,108 @@ export default function InfoCard({
   children,
   className,
 }: InfoCardProps) {
+  const reduceMotion =
+    useReducedMotion();
+
   return (
     <motion.div
-      whileHover={{
-        y: -10,
-        scale: 1.015,
-      }}
+      whileHover={
+        reduceMotion
+          ? undefined
+          : {
+              y: -6,
+              scale: 1.01,
+            }
+      }
       transition={{
         duration: 0.35,
       }}
       className={clsx(
         `
-        group
-        relative
-        overflow-hidden
-        rounded-[32px]
-        border
-        border-[rgba(212,175,55,.18)]
-        bg-white/70
-        p-12
-        shadow-[0_20px_80px_rgba(0,0,0,.08)]
-        backdrop-blur-xl
-        transition-all
-        duration-500
+          group
+          relative
+          overflow-hidden
+          rounded-[30px]
+          border
+          border-[rgba(170,138,75,0.20)]
+          bg-[rgba(252,250,243,0.76)]
+          p-7
+          shadow-[0_24px_70px_rgba(76,65,53,0.08)]
+          backdrop-blur-xl
+          transition-all
+          duration-500
+          sm:p-9
+          md:p-10
+          hover:border-[rgba(170,138,75,0.34)]
+          hover:shadow-[0_30px_85px_rgba(86,96,67,0.13)]
         `,
         className
       )}
     >
-      {/* Golden Glow */}
+      {/* Sage ambient glow */}
 
       <div
+        aria-hidden="true"
         className="
           pointer-events-none
           absolute
-          inset-0
-          opacity-0
-          transition-opacity
-          duration-500
-          group-hover:opacity-100
+          -right-20
+          -top-24
+          h-56
+          w-56
+          rounded-full
+          bg-[rgba(166,173,136,0.12)]
+          blur-[80px]
+          transition-all
+          duration-700
+          group-hover:bg-[rgba(166,173,136,0.18)]
         "
-      >
-        <div
-          className="
-            absolute
-            -top-24
-            left-1/2
-            h-64
-            w-64
-            -translate-x-1/2
-            rounded-full
-            bg-yellow-300/15
-            blur-[90px]
-          "
-        />
-      </div>
+      />
 
-      {/* Shine */}
+      {/* Champagne glow */}
 
       <div
+        aria-hidden="true"
         className="
+          pointer-events-none
+          absolute
+          -bottom-24
+          -left-20
+          h-52
+          w-52
+          rounded-full
+          bg-[rgba(170,138,75,0.08)]
+          blur-[75px]
+        "
+      />
+
+      {/* Inner highlight */}
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute
+          inset-[1px]
+          rounded-[29px]
+          border
+          border-white/45
+        "
+      />
+
+      {/* Soft shine */}
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
           absolute
           -left-40
           top-0
           h-full
           w-24
           rotate-12
-          bg-white/30
+          bg-white/25
           blur-xl
           transition-all
           duration-1000
@@ -86,7 +129,12 @@ export default function InfoCard({
         "
       />
 
-      <div className="relative z-10">
+      <div
+        className="
+          relative
+          z-10
+        "
+      >
         {children}
       </div>
     </motion.div>
