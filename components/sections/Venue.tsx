@@ -1,41 +1,129 @@
 "use client";
 
 import {
-  Church,
-  Clock3,
-  Heart,
-  MapPin,
-  Navigation,
-} from "lucide-react";
-
-import {
   motion,
   useReducedMotion,
 } from "framer-motion";
 
-import FadeUp from "@/components/animations/FadeUp";
+import FallingPetals from "@/components/effects/FallingPetals";
+import FloatingButterflies from "@/components/effects/FloatingButterflies";
 
-import {
-  wedding,
-} from "@/data/wedding";
+import { wedding } from "@/data/wedding";
 
-interface VenueCardProps {
-  type: "ceremony" | "reception";
-  title: string;
+const luxuryEase = [
+  0.16,
+  1,
+  0.3,
+  1,
+] as const;
+
+/* ==========================================
+   Floral Ornament
+========================================== */
+
+function FloralDivider() {
+  return (
+    <div
+      aria-hidden="true"
+      className="
+        flex
+        w-full
+        max-w-[240px]
+        items-center
+        gap-[14px]
+      "
+    >
+      <span
+        className="
+          h-px
+          flex-1
+          bg-gradient-to-r
+          from-transparent
+          to-[rgba(184,138,59,0.27)]
+        "
+      />
+
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 22 22"
+        fill="none"
+      >
+        <circle
+          cx="11"
+          cy="11"
+          r="4.5"
+          fill="#9aaa8e"
+          opacity="0.2"
+        />
+
+        <path
+          d="M11 4C13 7,14 9,11 11C8 9,9 7,11 4Z"
+          fill="#9aaa8e"
+          opacity="0.6"
+        />
+
+        <path
+          d="M18 11C15 13,13 14,11 11C13 8,15 9,18 11Z"
+          fill="#9aaa8e"
+          opacity="0.6"
+        />
+
+        <path
+          d="M11 18C9 15,8 13,11 11C14 13,13 15,11 18Z"
+          fill="#9aaa8e"
+          opacity="0.6"
+        />
+
+        <path
+          d="M4 11C7 9,9 8,11 11C9 14,7 13,4 11Z"
+          fill="#9aaa8e"
+          opacity="0.6"
+        />
+
+        <circle
+          cx="11"
+          cy="11"
+          r="2.2"
+          fill="#B88A3B"
+          opacity="0.85"
+        />
+      </svg>
+
+      <span
+        className="
+          h-px
+          flex-1
+          bg-gradient-to-l
+          from-transparent
+          to-[rgba(184,138,59,0.27)]
+        "
+      />
+    </div>
+  );
+}
+
+/* ==========================================
+   Venue Panel
+========================================== */
+
+interface VenuePanelProps {
+  label: string;
   venueName: string;
   address: string;
   city: string;
   time: string;
+  delay: number;
 }
 
-function VenueCard({
-  type,
-  title,
+function VenuePanel({
+  label,
   venueName,
   address,
   city,
   time,
-}: VenueCardProps) {
+  delay,
+}: VenuePanelProps) {
   const reduceMotion =
     useReducedMotion();
 
@@ -53,353 +141,359 @@ function VenueCard({
   const googleMapsUrl =
     `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
 
-  const Icon =
-    type === "ceremony"
-      ? Church
-      : Heart;
-
   return (
     <motion.article
-      whileHover={
+      initial={
         reduceMotion
-          ? undefined
+          ? false
           : {
-              y: -5,
+              opacity: 0,
+              y: 24,
             }
       }
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: true,
+        amount: 0.15,
+      }}
       transition={{
-        duration: 0.3,
+        delay:
+          reduceMotion
+            ? 0
+            : delay,
+
+        duration:
+          reduceMotion
+            ? 0
+            : 0.9,
+
+        ease:
+          luxuryEase,
       }}
       className="
-        group
-        relative
-        overflow-hidden
-        rounded-[32px]
-        border
-        border-[rgba(170,138,75,0.20)]
-        bg-[rgba(252,250,243,0.78)]
-        shadow-[0_24px_75px_rgba(76,65,53,0.08)]
-        backdrop-blur-xl
-        transition-all
-        duration-500
-        hover:border-[rgba(170,138,75,0.34)]
-        hover:shadow-[0_30px_90px_rgba(86,96,67,0.13)]
+        mx-auto
+        w-full
+        max-w-[560px]
       "
     >
-      {/* ==========================================
-          Ambient Decoration
-      ========================================== */}
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -right-24
-          -top-24
-          h-64
-          w-64
-          rounded-full
-          bg-[rgba(166,173,136,0.12)]
-          blur-[90px]
-          transition-all
-          duration-700
-          group-hover:bg-[rgba(166,173,136,0.18)]
-        "
-      />
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute
-          -bottom-24
-          -left-20
-          h-56
-          w-56
-          rounded-full
-          bg-[rgba(170,138,75,0.08)]
-          blur-[80px]
-        "
-      />
-
-      {/* ==========================================
-          Venue Information
-      ========================================== */}
+      {/* Venue Heading */}
 
       <div
         className="
-          relative
-          z-10
-          px-6
-          pb-7
-          pt-8
+          mb-5
           text-center
-          sm:px-8
-          sm:pb-9
-          sm:pt-10
+          sm:mb-6
         "
       >
-        {/* Icon */}
-
-        <div
-          className="
-            mx-auto
-            flex
-            h-16
-            w-16
-            items-center
-            justify-center
-            rounded-full
-            border
-            border-[rgba(170,138,75,0.25)]
-            bg-[rgba(247,243,232,0.80)]
-            text-[var(--color-gold)]
-            shadow-[0_12px_35px_rgba(170,138,75,0.11)]
-          "
-        >
-          <Icon
-            size={28}
-            strokeWidth={1.5}
-          />
-        </div>
-
-        {/* Venue Type */}
-
         <p
           className="
-            mt-6
-            text-[0.64rem]
+            text-[8px]
             font-semibold
             uppercase
-            tracking-[0.32em]
-            text-[var(--color-olive)]
+            tracking-[0.24em]
+            text-[rgb(138,100,32)]
+            sm:text-[9px]
           "
+          style={{
+            fontFamily:
+              "var(--font-raleway)",
+          }}
         >
-          {title}
+          {label}
         </p>
-
-        {/* Venue Name */}
 
         <h3
           className="
             mx-auto
             mt-3
-            max-w-md
-            text-2xl
-            font-medium
-            leading-snug
-            text-[var(--color-brown)]
-            sm:text-3xl
+            max-w-[440px]
+            text-[clamp(20px,5vw,27px)]
+            font-normal
+            leading-[1.35]
+            text-[rgb(74,55,40)]
           "
           style={{
             fontFamily:
-              "var(--font-heading)",
+              "var(--font-cinzel)",
           }}
         >
           {venueName}
         </h3>
 
-        {/* Divider */}
-
-        <div
+        <p
           className="
             mx-auto
-            my-6
-            h-px
-            w-14
-            bg-[rgba(170,138,75,0.35)]
+            mt-2
+            max-w-[460px]
+            text-[8px]
+            uppercase
+            leading-[1.8]
+            tracking-[0.15em]
+            text-[rgb(110,82,68)]
+            opacity-60
+            sm:text-[9px]
           "
-        />
-
-        {/* Address */}
-
-        <div
-          className="
-            flex
-            items-start
-            justify-center
-            gap-3
-          "
-        >
-          <MapPin
-            size={18}
-            strokeWidth={1.6}
-            className="
-              mt-1
-              shrink-0
-              text-[var(--color-gold)]
-            "
-          />
-
-          <p
-            className="
-              max-w-sm
-              text-sm
-              leading-6
-              text-[var(--text-secondary)]
-              sm:text-base
-            "
-          >
-            {address},
-            <br />
-            {city}, Karnataka
-          </p>
-        </div>
-
-        {/* Time */}
-
-        <div
-          className="
-            mt-4
-            flex
-            items-center
-            justify-center
-            gap-3
-          "
-        >
-          <Clock3
-            size={18}
-            strokeWidth={1.6}
-            className="
-              text-[var(--color-gold)]
-            "
-          />
-
-          <p
-            className="
-              text-sm
-              font-semibold
-              tracking-[0.08em]
-              text-[var(--color-brown)]
-              sm:text-base
-            "
-          >
-            {time}
-          </p>
-        </div>
-      </div>
-
-      {/* ==========================================
-          Google Map
-      ========================================== */}
-
-      <div
-        className="
-          relative
-          mx-4
-          mb-4
-          overflow-hidden
-          rounded-[24px]
-          border
-          border-[rgba(170,138,75,0.16)]
-          bg-[var(--background-secondary)]
-          sm:mx-5
-          sm:mb-5
-        "
-      >
-        <iframe
-          src={mapEmbedUrl}
-          title={`${venueName} map`}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="
-            h-[300px]
-            w-full
-            border-0
-            sm:h-[340px]
-          "
-        />
-      </div>
-
-      {/* ==========================================
-          Google Maps Button
-      ========================================== */}
-
-      <div
-        className="
-          relative
-          z-10
-          flex
-          justify-center
-          px-6
-          pb-8
-          pt-3
-          sm:pb-10
-        "
-      >
-        <motion.a
-          href={googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={
-            reduceMotion
-              ? undefined
-              : {
-                  y: -3,
-                  scale: 1.02,
-                }
-          }
-          whileTap={{
-            scale:
-              reduceMotion
-                ? 1
-                : 0.97,
+          style={{
+            fontFamily:
+              "var(--font-raleway)",
           }}
+        >
+          {address}, {city}
+        </p>
+
+        <p
           className="
-            inline-flex
-            items-center
-            justify-center
-            gap-3
-            rounded-full
-            border
-            border-[rgba(170,138,75,0.42)]
-            bg-[rgba(250,248,241,0.76)]
-            px-6
-            py-3.5
-            text-[0.65rem]
+            mt-2
+            text-[9px]
             font-semibold
             uppercase
-            tracking-[0.22em]
-            text-[var(--color-gold-deep)]
-            shadow-[0_12px_35px_rgba(76,65,53,0.07)]
-            backdrop-blur-xl
-            transition-all
-            duration-300
-            hover:border-[var(--color-gold)]
-            hover:bg-[rgba(250,248,241,0.94)]
-            sm:text-[0.7rem]
+            tracking-[0.18em]
+            text-[rgb(154,170,142)]
+            sm:text-[10px]
+          "
+          style={{
+            fontFamily:
+              "var(--font-raleway)",
+          }}
+        >
+          {time}
+        </p>
+      </div>
+
+      {/* Map */}
+
+      <motion.div
+        whileHover={
+          reduceMotion
+            ? undefined
+            : {
+                y: -3,
+              }
+        }
+        transition={{
+          duration: 0.3,
+        }}
+        className="
+          overflow-hidden
+          rounded-[14px]
+          border
+          border-[rgba(184,138,59,0.14)]
+          bg-[rgb(253,251,246)]
+          shadow-[0_8px_36px_rgba(27,28,24,0.08)]
+        "
+      >
+        <div
+          className="
+            relative
+            h-[215px]
+            w-full
+            overflow-hidden
+            bg-[rgb(237,232,224)]
+            sm:h-[250px]
+            lg:h-[280px]
           "
         >
-          <Navigation
-            size={16}
-            strokeWidth={1.7}
+          <iframe
+            src={mapEmbedUrl}
+            title={`${venueName} map`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="
+              absolute
+              inset-0
+              h-full
+              w-full
+              border-0
+            "
           />
+        </div>
 
-          Open in Google Maps
-        </motion.a>
-      </div>
+        {/* Bottom Strip */}
+
+        <div
+          className="
+            flex
+            items-center
+            justify-between
+            gap-3
+            bg-[rgba(255,255,255,0.92)]
+            px-4
+            py-3
+            sm:px-[18px]
+            sm:py-[14px]
+          "
+        >
+          <div
+            className="
+              min-w-0
+              text-left
+            "
+          >
+            <p
+              className="
+                truncate
+                text-[12px]
+                font-semibold
+                text-[rgb(74,55,40)]
+                sm:text-[13px]
+              "
+              style={{
+                fontFamily:
+                  "var(--font-cinzel)",
+              }}
+            >
+              {venueName}
+            </p>
+
+            <p
+              className="
+                mt-1
+                truncate
+                text-[9px]
+                text-[rgb(110,82,68)]
+                opacity-65
+                sm:text-[10px]
+              "
+              style={{
+                fontFamily:
+                  "var(--font-raleway)",
+              }}
+            >
+              {address}, {city}
+            </p>
+          </div>
+
+          <motion.a
+            href={googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={
+              reduceMotion
+                ? undefined
+                : {
+                    y: -2,
+                    scale: 1.02,
+                  }
+            }
+            whileTap={{
+              scale:
+                reduceMotion
+                  ? 1
+                  : 0.97,
+            }}
+            className="
+              shrink-0
+              rounded-[8px]
+              bg-[rgb(184,138,59)]
+              px-3
+              py-[9px]
+              text-[8px]
+              font-semibold
+              text-white
+              shadow-[0_4px_18px_rgba(184,138,59,0.20)]
+              transition-colors
+              duration-300
+              hover:bg-[rgb(158,113,34)]
+              sm:px-4
+              sm:text-[9px]
+            "
+            style={{
+              fontFamily:
+                "var(--font-raleway)",
+            }}
+          >
+            Directions →
+          </motion.a>
+        </div>
+      </motion.div>
     </motion.article>
   );
 }
 
+/* ==========================================
+   Scroll Arrow
+========================================== */
+
+function ScrollArrow() {
+  const reduceMotion =
+    useReducedMotion();
+
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+      }}
+      whileInView={{
+        opacity: 1,
+      }}
+      viewport={{
+        once: true,
+      }}
+      transition={{
+        delay: 0.4,
+        duration: 0.7,
+      }}
+      aria-hidden="true"
+      className="
+        mt-12
+        flex
+        flex-col
+        items-center
+        gap-[2px]
+        sm:mt-14
+      "
+    >
+      {[0, 1, 2].map(
+        (index) => (
+          <svg
+            key={index}
+            width="16"
+            height="9"
+            viewBox="0 0 18 10"
+            fill="none"
+            className={
+              reduceMotion
+                ? "opacity-60"
+                : "hero-scroll-chevron"
+            }
+          >
+            <path
+              d="M1.5 1.5L9 8.5L16.5 1.5"
+              stroke="rgba(184,138,59,0.70)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        )
+      )}
+    </motion.div>
+  );
+}
+
+/* ==========================================
+   Venue Section
+========================================== */
+
 export default function Venue() {
+  const reduceMotion =
+    useReducedMotion();
+
   return (
     <section
       id="venue"
       className="
         relative
+        w-full
         scroll-mt-24
         overflow-hidden
-        bg-[var(--gradient-pearl)]
-        py-24
-        sm:py-28
-        lg:py-32
+        bg-[rgb(250,248,242)]
       "
     >
-      {/* ==========================================
-          Botanical Background
-      ========================================== */}
+      {/* Background */}
 
       <div
         aria-hidden="true"
@@ -407,340 +501,235 @@ export default function Venue() {
           pointer-events-none
           absolute
           inset-0
+          z-0
         "
       >
-        {/* Sage */}
-
         <div
           className="
             absolute
-            -left-40
-            top-[10%]
-            h-[500px]
-            w-[500px]
+            left-1/2
+            top-[38%]
+            h-[70vh]
+            w-[90vw]
+            -translate-x-1/2
+            -translate-y-1/2
             rounded-full
-            bg-[rgba(166,173,136,0.13)]
-            blur-[145px]
+            bg-[rgba(255,253,247,0.88)]
+            blur-[100px]
+            lg:w-[70vw]
           "
         />
 
-        {/* Champagne */}
-
         <div
           className="
             absolute
-            -right-40
-            top-[42%]
-            h-[520px]
-            w-[520px]
+            -left-[20%]
+            top-[8%]
+            h-[55vh]
+            w-[55vh]
             rounded-full
-            bg-[rgba(170,138,75,0.08)]
-            blur-[155px]
+            bg-[rgba(154,170,142,0.08)]
+            blur-[130px]
           "
         />
 
-        {/* Bottom Sage */}
-
         <div
           className="
             absolute
-            -bottom-48
-            left-[30%]
-            h-[540px]
-            w-[540px]
+            -bottom-[25%]
+            -right-[18%]
+            h-[60vh]
+            w-[60vh]
             rounded-full
-            bg-[rgba(133,141,105,0.09)]
-            blur-[160px]
+            bg-[rgba(184,138,59,0.06)]
+            blur-[135px]
           "
         />
       </div>
 
+      <FallingPetals />
+      <FloatingButterflies />
+
       <div
         className="
-          page-container
           relative
           z-10
+          mx-auto
+          w-full
+          max-w-[1240px]
+
+          px-5
+
+          pb-14
+          pt-20
+
+          sm:px-8
+          sm:pb-16
+          sm:pt-24
+
+          lg:px-12
+          lg:pb-16
+          lg:pt-24
         "
       >
-        {/* ==========================================
-            Heading
-        ========================================== */}
+        {/* Find Us */}
 
-        <FadeUp>
-          <div
+        <motion.div
+          initial={
+            reduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  y: 18,
+                }
+          }
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.4,
+          }}
+          transition={{
+            duration:
+              reduceMotion
+                ? 0
+                : 0.9,
+
+            ease:
+              luxuryEase,
+          }}
+          className="
+            flex
+            flex-col
+            items-center
+            text-center
+          "
+        >
+          <FloralDivider />
+
+          <p
             className="
-              mx-auto
-              max-w-3xl
-              text-center
+              mt-5
+              text-[10px]
+              font-semibold
+              uppercase
+              tracking-[0.24em]
+              text-[rgb(138,100,32)]
+              sm:text-[11px]
             "
+            style={{
+              fontFamily:
+                "var(--font-raleway)",
+            }}
           >
-            {/* Location Icon */}
+            Find Us
+          </p>
+        </motion.div>
 
-            <div
-              className="
-                mx-auto
-                flex
-                h-14
-                w-14
-                items-center
-                justify-center
-                rounded-full
-                border
-                border-[rgba(170,138,75,0.28)]
-                bg-[rgba(250,248,241,0.72)]
-                text-[var(--color-gold)]
-                shadow-[0_12px_35px_rgba(170,138,75,0.09)]
-              "
-            >
-              <MapPin
-                size={24}
-                strokeWidth={1.5}
-              />
-            </div>
-
-            <p
-              className="
-                mt-7
-                text-[0.68rem]
-                font-medium
-                uppercase
-                tracking-[0.40em]
-                text-[var(--color-olive-deep)]
-                sm:text-xs
-                sm:tracking-[0.50em]
-              "
-            >
-              Wedding Venue
-            </p>
-
-            <h2
-              className="
-                mt-6
-                text-5xl
-                leading-tight
-                text-[var(--color-brown)]
-                sm:text-6xl
-                md:text-7xl
-              "
-              style={{
-                fontFamily:
-                  "var(--font-script)",
-              }}
-            >
-              Join Us
-            </h2>
-
-            <p
-              className="
-                mx-auto
-                mt-6
-                max-w-xl
-                text-sm
-                leading-7
-                text-[var(--text-secondary)]
-                sm:text-base
-              "
-            >
-              Join us at these
-              beautiful locations
-              as we celebrate our
-              wedding day together.
-            </p>
-
-            {/* Divider */}
-
-            <div
-              className="
-                mx-auto
-                mt-8
-                flex
-                items-center
-                justify-center
-                gap-4
-              "
-            >
-              <span
-                className="
-                  h-px
-                  w-16
-                  bg-gradient-to-r
-                  from-transparent
-                  to-[var(--color-gold)]
-                  sm:w-24
-                "
-              />
-
-              <span
-                className="
-                  h-1.5
-                  w-1.5
-                  rotate-45
-                  border
-                  border-[var(--color-gold)]
-                "
-              />
-
-              <span
-                className="
-                  h-px
-                  w-16
-                  bg-gradient-to-l
-                  from-transparent
-                  to-[var(--color-gold)]
-                  sm:w-24
-                "
-              />
-            </div>
-          </div>
-        </FadeUp>
-
-        {/* ==========================================
-            Venue Cards
-        ========================================== */}
+        {/* Venue Maps */}
 
         <div
           className="
             mx-auto
-            mt-16
+            mt-12
             grid
-            max-w-6xl
-            gap-8
-            lg:mt-20
+            w-full
+            max-w-[1160px]
+            grid-cols-1
+            gap-14
+
+            sm:mt-14
+
+            lg:mt-16
             lg:grid-cols-2
+            lg:gap-8
+
+            xl:gap-10
           "
         >
-          <FadeUp
-            delay={0.15}
-          >
-            <VenueCard
-              type="ceremony"
-              title="Wedding Ceremony"
-              venueName={
-                wedding
-                  .ceremony
-                  .name
-              }
-              address={
-                wedding
-                  .ceremony
-                  .address
-              }
-              city={
-                wedding
-                  .ceremony
-                  .city
-              }
-              time={
-                wedding
-                  .ceremony
-                  .time
-              }
-            />
-          </FadeUp>
+          <VenuePanel
+            label="Wedding Ceremony"
+            venueName={
+              wedding.ceremony.name
+            }
+            address={
+              wedding.ceremony.address
+            }
+            city={
+              wedding.ceremony.city
+            }
+            time={
+              wedding.ceremony.time
+            }
+            delay={0.12}
+          />
 
-          <FadeUp
-            delay={0.3}
-          >
-            <VenueCard
-              type="reception"
-              title="Wedding Reception"
-              venueName={
-                wedding
-                  .reception
-                  .name
-              }
-              address={
-                wedding
-                  .reception
-                  .address
-              }
-              city={
-                wedding
-                  .reception
-                  .city
-              }
-              time={
-                wedding
-                  .reception
-                  .time
-              }
-            />
-          </FadeUp>
-        </div>
+          {/* Mobile Divider */}
 
-        {/* ==========================================
-            Closing Message
-        ========================================== */}
-
-        <FadeUp
-          delay={0.5}
-        >
           <div
+            aria-hidden="true"
             className="
               mx-auto
-              mt-16
-              max-w-2xl
-              text-center
-              sm:mt-20
+              -my-5
+              flex
+              w-full
+              max-w-[180px]
+              items-center
+              gap-3
+              lg:hidden
             "
           >
-            {/* Cross */}
-
-            <div
-              aria-hidden="true"
+            <span
               className="
-                relative
-                mx-auto
-                flex
-                h-8
-                w-6
-                items-center
-                justify-center
+                h-px
+                flex-1
+                bg-gradient-to-r
+                from-transparent
+                to-[rgba(184,138,59,0.22)]
               "
-            >
-              <span
-                className="
-                  absolute
-                  h-8
-                  w-[1.5px]
-                  rounded-full
-                  bg-[var(--color-gold)]
-                "
-              />
+            />
 
-              <span
-                className="
-                  absolute
-                  top-[9px]
-                  h-[1.5px]
-                  w-5
-                  rounded-full
-                  bg-[var(--color-gold)]
-                "
-              />
-            </div>
-
-            <p
+            <span
               className="
-                mt-6
-                text-lg
-                italic
-                leading-8
-                text-[var(--color-brown)]
-                sm:text-xl
+                h-1
+                w-1
+                rotate-45
+                bg-[rgba(184,138,59,0.55)]
               "
-              style={{
-                fontFamily:
-                  "var(--font-editorial)",
-              }}
-            >
-              Your presence
-              will make our
-              celebration even
-              more special.
-            </p>
+            />
+
+            <span
+              className="
+                h-px
+                flex-1
+                bg-gradient-to-l
+                from-transparent
+                to-[rgba(184,138,59,0.22)]
+              "
+            />
           </div>
-        </FadeUp>
+
+          <VenuePanel
+            label="Wedding Reception"
+            venueName={
+              wedding.reception.name
+            }
+            address={
+              wedding.reception.address
+            }
+            city={
+              wedding.reception.city
+            }
+            time={
+              wedding.reception.time
+            }
+            delay={0.24}
+          />
+        </div>
+
+        <ScrollArrow />
       </div>
     </section>
   );

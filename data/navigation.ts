@@ -13,10 +13,6 @@ export const navigationItems: NavigationItem[] = [
     label: "Wedding",
   },
   {
-    href: "#timeline",
-    label: "Timeline",
-  },
-  {
     href: "#countdown",
     label: "Countdown",
   },

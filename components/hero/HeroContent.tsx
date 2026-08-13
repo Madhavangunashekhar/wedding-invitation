@@ -176,7 +176,7 @@ export default function HeroContent() {
               "0.06em",
 
             fontSize:
-              "clamp(22px, 5.5vw, 32px)",
+              "clamp(24px, 5.5vw, 36px)",
 
             color:
               "rgb(74, 55, 40)",
@@ -306,7 +306,7 @@ export default function HeroContent() {
               "0.06em",
 
             fontSize:
-              "clamp(22px, 5.5vw, 32px)",
+              "clamp(24px, 5.5vw, 36px)",
 
             color:
               "rgb(74, 55, 40)",
