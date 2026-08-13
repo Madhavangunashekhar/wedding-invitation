@@ -8,7 +8,6 @@ import {
 import Navbar from "@/components/navigation/Navbar";
 
 import WeddingDetails from "@/components/sections/WeddingDetails";
-import Timeline from "@/components/sections/Timeline";
 import Countdown from "@/components/sections/Countdown";
 import Venue from "@/components/sections/Venue";
 
@@ -16,7 +15,6 @@ import Footer from "@/components/footer/Footer";
 
 import FallingPetals from "@/components/effects/FallingPetals";
 import FloatingButterflies from "@/components/effects/FloatingButterflies";
-import SectionTransition from "@/components/effects/SectionTransition";
 
 import HeroBackground from "./HeroBackground";
 import HeroContent from "./HeroContent";
@@ -157,29 +155,11 @@ export default function Hero() {
 
       <WeddingDetails />
 
-      <SectionTransition
-        tone="ivory-to-white"
-      />
-
-      {/* ==========================================
-          TIMELINE
-      ========================================== */}
-
-      <Timeline />
-
-      <SectionTransition
-        tone="white-to-ivory"
-      />
-
       {/* ==========================================
           COUNTDOWN
       ========================================== */}
 
       <Countdown />
-
-      <SectionTransition
-        tone="ivory"
-      />
 
       {/* ==========================================
           VENUE
