@@ -18,8 +18,7 @@ import FallingPetals from "@/components/effects/FallingPetals";
 import FloatingButterflies from "@/components/effects/FloatingButterflies";
 import SectionTransition from "@/components/effects/SectionTransition";
 
-import BotanicalBackground from "@/components/ui/BotanicalBackground";
-
+import HeroBackground from "./HeroBackground";
 import HeroContent from "./HeroContent";
 
 export default function Hero() {
@@ -46,7 +45,7 @@ export default function Hero() {
         "
       >
         {/* ==========================================
-            Background
+            Responsive Hero Artwork
         ========================================== */}
 
         <div
@@ -56,18 +55,11 @@ export default function Hero() {
             z-0
           "
         >
-          <BotanicalBackground
-            src="/images/wedding-bg-greenhouse.webp"
-            overlay="light"
-            position="center top"
-            mobileFit="fill"
-            desktopFit="fill"
-            priority
-          />
+          <HeroBackground />
         </div>
 
         {/* ==========================================
-            Very Soft Overlay
+            Very Soft Readability Layer
         ========================================== */}
 
         <div
@@ -77,7 +69,7 @@ export default function Hero() {
             absolute
             inset-0
             z-[2]
-            bg-[rgba(250,248,242,0.015)]
+            bg-[rgba(250,248,242,0.01)]
           "
         />
 

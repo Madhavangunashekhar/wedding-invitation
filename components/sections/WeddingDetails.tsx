@@ -1,34 +1,393 @@
 "use client";
 
 import {
-  CalendarDays,
-  Church,
-  Clock3,
-  Heart,
-  MapPin,
-} from "lucide-react";
+  motion,
+  useReducedMotion,
+} from "framer-motion";
 
-import Reveal from "@/components/animations/Reveal";
-import Stagger from "@/components/animations/Stagger";
-import FadeScale from "@/components/animations/FadeScale";
-
-import InfoCard from "@/components/ui/InfoCard";
+import FallingPetals from "@/components/effects/FallingPetals";
+import FloatingButterflies from "@/components/effects/FloatingButterflies";
 
 import {
   wedding,
 } from "@/data/wedding";
 
+import DetailsBackground from "./DetailsBackground";
+
+/* ==========================================
+   Wedding Rings Ornament
+========================================== */
+
+function WeddingRings() {
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        y: 10,
+        scale: 0.9,
+      }}
+      whileInView={{
+        opacity: 0.86,
+        y: 0,
+        scale: 1,
+      }}
+      viewport={{
+        once: true,
+        amount: 0.4,
+      }}
+      transition={{
+        duration: 0.8,
+        ease: [
+          0.16,
+          1,
+          0.3,
+          1,
+        ],
+      }}
+      className="
+        flex
+        justify-center
+      "
+    >
+      <svg
+        width="76"
+        height="60"
+        viewBox="0 0 94 74"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle
+          cx="36"
+          cy="45"
+          r="23"
+          fill="#B88A3B0b"
+          stroke="#B88A3B"
+          strokeWidth="1.4"
+        />
+
+        <circle
+          cx="36"
+          cy="45"
+          r="18.5"
+          fill="none"
+          stroke="#B88A3B55"
+          strokeWidth="0.7"
+        />
+
+        <circle
+          cx="58"
+          cy="45"
+          r="23"
+          fill="none"
+          stroke="#B88A3B"
+          strokeWidth="1.4"
+        />
+
+        <circle
+          cx="58"
+          cy="45"
+          r="18.5"
+          fill="none"
+          stroke="#B88A3B55"
+          strokeWidth="0.7"
+        />
+
+        <path
+          d="
+            M58 7
+            L63.5 15
+            L58 24
+            L52.5 15
+            Z
+          "
+          fill="#B88A3B20"
+          stroke="#B88A3B"
+          strokeWidth="1.1"
+          strokeLinejoin="round"
+        />
+
+        <line
+          x1="52.5"
+          y1="15"
+          x2="63.5"
+          y2="15"
+          stroke="#B88A3B99"
+          strokeWidth="0.6"
+        />
+
+        <line
+          x1="58"
+          y1="7"
+          x2="58"
+          y2="24"
+          stroke="#B88A3B66"
+          strokeWidth="0.5"
+        />
+      </svg>
+    </motion.div>
+  );
+}
+
+/* ==========================================
+   Decorative Divider
+========================================== */
+
+function DetailDivider() {
+  return (
+    <div
+      aria-hidden="true"
+      className="
+        flex
+        w-full
+        items-center
+        justify-center
+        gap-3
+      "
+    >
+      <span
+        className="
+          h-px
+          w-10
+          bg-gradient-to-r
+          from-transparent
+          to-[rgba(184,138,59,0.45)]
+        "
+      />
+
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 22 22"
+        fill="none"
+      >
+        <path
+          d="
+            M11 4
+            C13 7,14 9,11 11
+            C8 9,9 7,11 4Z
+          "
+          fill="#9aaa8e"
+          opacity="0.68"
+        />
+
+        <path
+          d="
+            M18 11
+            C15 13,13 14,11 11
+            C13 8,15 9,18 11Z
+          "
+          fill="#9aaa8e"
+          opacity="0.68"
+        />
+
+        <path
+          d="
+            M11 18
+            C9 15,8 13,11 11
+            C14 13,13 15,11 18Z
+          "
+          fill="#9aaa8e"
+          opacity="0.68"
+        />
+
+        <path
+          d="
+            M4 11
+            C7 9,9 8,11 11
+            C9 14,7 13,4 11Z
+          "
+          fill="#9aaa8e"
+          opacity="0.68"
+        />
+
+        <circle
+          cx="11"
+          cy="11"
+          r="2"
+          fill="#B88A3B"
+        />
+      </svg>
+
+      <span
+        className="
+          h-px
+          w-10
+          bg-gradient-to-l
+          from-transparent
+          to-[rgba(184,138,59,0.45)]
+        "
+      />
+    </div>
+  );
+}
+
+/* ==========================================
+   Event Detail
+========================================== */
+
+interface EventDetailProps {
+  label: string;
+  time: string;
+  name: string;
+  address: string;
+  city: string;
+  delay: number;
+}
+
+function EventDetail({
+  label,
+  time,
+  name,
+  address,
+  city,
+  delay,
+}: EventDetailProps) {
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        y: 20,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: true,
+        amount: 0.3,
+      }}
+      transition={{
+        delay,
+        duration: 0.85,
+        ease: [
+          0.16,
+          1,
+          0.3,
+          1,
+        ],
+      }}
+      className="
+        flex
+        w-full
+        flex-col
+        items-center
+        text-center
+      "
+    >
+      {/* Label */}
+
+      <p
+        className="
+          text-[8px]
+          font-semibold
+          uppercase
+          tracking-[0.34em]
+          text-[rgb(110,82,68)]
+        "
+        style={{
+          fontFamily:
+            "var(--font-raleway)",
+        }}
+      >
+        {label}
+      </p>
+
+      {/* Time */}
+
+      <p
+        className="
+          mt-3
+          text-[clamp(24px,7vw,34px)]
+          leading-none
+          text-[rgb(184,138,59)]
+
+          lg:text-[clamp(25px,2vw,34px)]
+        "
+        style={{
+          fontFamily:
+            "var(--font-cinzel)",
+
+          fontWeight: 400,
+
+          letterSpacing:
+            "0.06em",
+        }}
+      >
+        {time}
+      </p>
+
+      {/* Venue Name */}
+
+      <p
+        className="
+          mt-4
+          max-w-[290px]
+          text-[clamp(14px,4vw,17px)]
+          leading-[1.45]
+          text-[rgb(74,55,40)]
+
+          lg:text-[clamp(14px,1.25vw,18px)]
+        "
+        style={{
+          fontFamily:
+            "var(--font-cinzel)",
+
+          fontWeight: 600,
+
+          letterSpacing:
+            "0.025em",
+        }}
+      >
+        {name}
+      </p>
+
+      {/* Address */}
+
+      <p
+        className="
+          mt-2
+          max-w-[280px]
+          text-[9px]
+          uppercase
+          leading-[1.75]
+          tracking-[0.11em]
+          text-[rgb(110,82,68)]
+          opacity-65
+
+          sm:text-[10px]
+        "
+        style={{
+          fontFamily:
+            "var(--font-raleway)",
+        }}
+      >
+        {address}
+        <br />
+        {city}
+      </p>
+    </motion.div>
+  );
+}
+
+/* ==========================================
+   Wedding Details
+========================================== */
+
 export default function WeddingDetails() {
+  const reduceMotion =
+    useReducedMotion();
+
   const formattedDate =
     new Date(
       wedding.weddingDate
     ).toLocaleDateString(
-      "en-IN",
+      "en-US",
       {
         weekday: "long",
-        day: "numeric",
         month: "long",
+        day: "numeric",
         year: "numeric",
+
         timeZone:
           "Asia/Kolkata",
       }
@@ -39,16 +398,41 @@ export default function WeddingDetails() {
       id="details"
       className="
         relative
+        h-[100svh]
+        w-full
         scroll-mt-24
         overflow-hidden
-        bg-[var(--gradient-pearl)]
-        py-24
-        sm:py-28
-        lg:py-32
+        bg-[rgb(250,248,242)]
       "
     >
       {/* ==========================================
-          Botanical ambient background
+          Responsive Background
+      ========================================== */}
+
+      <div
+        className="
+          absolute
+          inset-0
+          z-0
+        "
+      >
+        <DetailsBackground />
+      </div>
+
+      {/* ==========================================
+          Petals
+      ========================================== */}
+
+      <FallingPetals />
+
+      {/* ==========================================
+          Butterflies
+      ========================================== */}
+
+      <FloatingButterflies />
+
+      {/* ==========================================
+          Readability Wash
       ========================================== */}
 
       <div
@@ -57,808 +441,294 @@ export default function WeddingDetails() {
           pointer-events-none
           absolute
           inset-0
+          z-[2]
+
+          bg-[radial-gradient(circle_at_50%_43%,rgba(250,248,242,0.22)_0%,rgba(250,248,242,0.08)_34%,transparent_68%)]
         "
-      >
-        {/* Top sage glow */}
+      />
 
-        <div
-          className="
-            absolute
-            -left-32
-            -top-32
-            h-[420px]
-            w-[420px]
-            rounded-full
-            bg-[rgba(166,173,136,0.13)]
-            blur-[120px]
-          "
-        />
-
-        {/* Right champagne glow */}
-
-        <div
-          className="
-            absolute
-            -right-40
-            top-[32%]
-            h-[480px]
-            w-[480px]
-            rounded-full
-            bg-[rgba(170,138,75,0.08)]
-            blur-[140px]
-          "
-        />
-
-        {/* Bottom sage glow */}
-
-        <div
-          className="
-            absolute
-            -bottom-44
-            left-1/3
-            h-[500px]
-            w-[500px]
-            rounded-full
-            bg-[rgba(133,141,105,0.08)]
-            blur-[150px]
-          "
-        />
-      </div>
+      {/* ==========================================
+          Content
+      ========================================== */}
 
       <div
         className="
-          page-container
           relative
           z-10
+          flex
+          h-full
+          w-full
+          items-center
+          justify-center
+
+          px-5
+          pb-12
+          pt-20
+
+          sm:px-8
+
+          lg:px-10
+          lg:pb-10
+          lg:pt-24
+
+          xl:px-16
         "
       >
-        {/* ==========================================
-            Section Heading
-      ========================================== */}
+        <motion.div
+          initial={{
+            opacity: 0,
+            y:
+              reduceMotion
+                ? 0
+                : 18,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+          transition={{
+            duration:
+              reduceMotion
+                ? 0
+                : 0.9,
 
-        <Reveal>
-          <div
-            className="
-              mx-auto
-              max-w-3xl
-              text-center
-            "
-          >
-            {/* CSS Cross */}
-
-            <div
-              aria-hidden="true"
-              className="
-                relative
-                mx-auto
-                mb-7
-                flex
-                h-8
-                w-6
-                items-center
-                justify-center
-              "
-            >
-              <span
-                className="
-                  absolute
-                  h-8
-                  w-[1.5px]
-                  rounded-full
-                  bg-[var(--color-gold)]
-                "
-              />
-
-              <span
-                className="
-                  absolute
-                  top-[9px]
-                  h-[1.5px]
-                  w-5
-                  rounded-full
-                  bg-[var(--color-gold)]
-                "
-              />
-            </div>
-
-            <p
-              className="
-                text-[0.68rem]
-                font-medium
-                uppercase
-                tracking-[0.38em]
-                text-[var(--color-olive-deep)]
-                sm:text-xs
-                sm:tracking-[0.48em]
-              "
-            >
-              The Celebration
-            </p>
-
-            <h2
-              className="
-                mt-6
-                text-5xl
-                leading-tight
-                text-[var(--color-brown)]
-                sm:text-6xl
-                md:text-7xl
-              "
-              style={{
-                fontFamily:
-                  "var(--font-script)",
-              }}
-            >
-              Wedding Details
-            </h2>
-
-            <p
-              className="
-                mx-auto
-                mt-7
-                max-w-xl
-                text-sm
-                leading-7
-                text-[var(--text-secondary)]
-                sm:text-base
-              "
-            >
-              With joyful hearts,
-              we invite you to
-              celebrate this
-              blessed beginning
-              with us.
-            </p>
-
-            {/* Divider */}
-
-            <div
-              className="
-                mx-auto
-                mt-8
-                flex
-                items-center
-                justify-center
-                gap-4
-              "
-            >
-              <span
-                className="
-                  h-px
-                  w-16
-                  bg-gradient-to-r
-                  from-transparent
-                  to-[var(--color-gold)]
-                  sm:w-24
-                "
-              />
-
-              <span
-                className="
-                  h-1.5
-                  w-1.5
-                  rotate-45
-                  border
-                  border-[var(--color-gold)]
-                "
-              />
-
-              <span
-                className="
-                  h-px
-                  w-16
-                  bg-gradient-to-l
-                  from-transparent
-                  to-[var(--color-gold)]
-                  sm:w-24
-                "
-              />
-            </div>
-          </div>
-        </Reveal>
-
-        {/* ==========================================
-            Ceremony + Reception Cards
-      ========================================== */}
-
-        <Stagger
+            ease: [
+              0.16,
+              1,
+              0.3,
+              1,
+            ],
+          }}
           className="
-            mx-auto
-            mt-16
             grid
-            max-w-5xl
-            gap-7
-            lg:mt-20
-            lg:grid-cols-2
-            lg:gap-8
+            w-full
+            max-w-[390px]
+            grid-cols-1
+            items-center
+            gap-5
+
+            rounded-[24px]
+            border
+            border-[rgba(184,138,59,0.12)]
+
+            bg-[rgba(250,248,242,0.48)]
+
+            px-5
+            py-6
+
+            text-center
+            shadow-[0_18px_60px_rgba(74,55,40,0.07)]
+            backdrop-blur-[8px]
+
+            sm:max-w-[440px]
+            sm:px-7
+            sm:py-7
+
+            lg:max-w-[1180px]
+            lg:grid-cols-[1fr_0.78fr_1fr]
+            lg:gap-10
+            lg:rounded-[30px]
+            lg:px-12
+            lg:py-10
+
+            xl:gap-14
+            xl:px-16
           "
         >
           {/* ======================================
-              Ceremony
+              CEREMONY
+
+              Mobile: second
+              Desktop: left
           ====================================== */}
 
-          <InfoCard>
-            <div
-              className="
-                flex
-                flex-col
-                items-center
-                text-center
-              "
-            >
-              {/* Icon */}
-
-              <div
-                className="
-                  flex
-                  h-16
-                  w-16
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-[rgba(170,138,75,0.24)]
-                  bg-[rgba(247,243,232,0.72)]
-                  text-[var(--color-gold)]
-                  shadow-[0_12px_35px_rgba(170,138,75,0.10)]
-                "
-              >
-                <Church
-                  size={28}
-                  strokeWidth={1.5}
-                />
-              </div>
-
-              {/* Label */}
-
-              <p
-                className="
-                  mt-6
-                  text-[0.64rem]
-                  font-semibold
-                  uppercase
-                  tracking-[0.34em]
-                  text-[var(--color-olive)]
-                "
-              >
-                Ceremony
-              </p>
-
-              <h3
-                className="
-                  mt-3
-                  text-3xl
-                  font-medium
-                  text-[var(--color-brown)]
-                  sm:text-4xl
-                "
-                style={{
-                  fontFamily:
-                    "var(--font-heading)",
-                }}
-              >
-                Wedding Ceremony
-              </h3>
-
-              {/* Small divider */}
-
-              <div
-                className="
-                  my-7
-                  h-px
-                  w-16
-                  bg-[rgba(170,138,75,0.35)]
-                "
-              />
-
-              {/* Details */}
-
-              <div
-                className="
-                  w-full
-                  space-y-5
-                  text-left
-                "
-              >
-                <div
-                  className="
-                    flex
-                    items-start
-                    gap-4
-                  "
-                >
-                  <CalendarDays
-                    size={19}
-                    strokeWidth={1.6}
-                    className="
-                      mt-1
-                      shrink-0
-                      text-[var(--color-gold)]
-                    "
-                  />
-
-                  <div>
-                    <p
-                      className="
-                        text-[0.62rem]
-                        font-semibold
-                        uppercase
-                        tracking-[0.20em]
-                        text-[var(--color-muted)]
-                      "
-                    >
-                      Date
-                    </p>
-
-                    <p
-                      className="
-                        mt-1
-                        text-sm
-                        font-medium
-                        text-[var(--color-brown)]
-                        sm:text-base
-                      "
-                    >
-                      {formattedDate}
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className="
-                    flex
-                    items-start
-                    gap-4
-                  "
-                >
-                  <Clock3
-                    size={19}
-                    strokeWidth={1.6}
-                    className="
-                      mt-1
-                      shrink-0
-                      text-[var(--color-gold)]
-                    "
-                  />
-
-                  <div>
-                    <p
-                      className="
-                        text-[0.62rem]
-                        font-semibold
-                        uppercase
-                        tracking-[0.20em]
-                        text-[var(--color-muted)]
-                      "
-                    >
-                      Time
-                    </p>
-
-                    <p
-                      className="
-                        mt-1
-                        text-sm
-                        font-medium
-                        text-[var(--color-brown)]
-                        sm:text-base
-                      "
-                    >
-                      {
-                        wedding
-                          .ceremony
-                          .time
-                      }
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className="
-                    flex
-                    items-start
-                    gap-4
-                  "
-                >
-                  <MapPin
-                    size={19}
-                    strokeWidth={1.6}
-                    className="
-                      mt-1
-                      shrink-0
-                      text-[var(--color-gold)]
-                    "
-                  />
-
-                  <div>
-                    <p
-                      className="
-                        text-[0.62rem]
-                        font-semibold
-                        uppercase
-                        tracking-[0.20em]
-                        text-[var(--color-muted)]
-                      "
-                    >
-                      Venue
-                    </p>
-
-                    <p
-                      className="
-                        mt-1
-                        text-sm
-                        font-semibold
-                        text-[var(--color-brown)]
-                        sm:text-base
-                      "
-                    >
-                      {
-                        wedding
-                          .ceremony
-                          .name
-                      }
-                    </p>
-
-                    <p
-                      className="
-                        mt-1
-                        text-sm
-                        leading-6
-                        text-[var(--text-secondary)]
-                      "
-                    >
-                      {
-                        wedding
-                          .ceremony
-                          .address
-                      }
-                      ,{" "}
-                      {
-                        wedding
-                          .ceremony
-                          .city
-                      }
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </InfoCard>
-
-          {/* ======================================
-              Reception
-          ====================================== */}
-
-          <InfoCard>
-            <div
-              className="
-                flex
-                flex-col
-                items-center
-                text-center
-              "
-            >
-              <div
-                className="
-                  flex
-                  h-16
-                  w-16
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-[rgba(170,138,75,0.24)]
-                  bg-[rgba(247,243,232,0.72)]
-                  text-[var(--color-gold)]
-                  shadow-[0_12px_35px_rgba(170,138,75,0.10)]
-                "
-              >
-                <Heart
-                  size={27}
-                  strokeWidth={1.5}
-                />
-              </div>
-
-              <p
-                className="
-                  mt-6
-                  text-[0.64rem]
-                  font-semibold
-                  uppercase
-                  tracking-[0.34em]
-                  text-[var(--color-olive)]
-                "
-              >
-                Reception
-              </p>
-
-              <h3
-                className="
-                  mt-3
-                  text-3xl
-                  font-medium
-                  text-[var(--color-brown)]
-                  sm:text-4xl
-                "
-                style={{
-                  fontFamily:
-                    "var(--font-heading)",
-                }}
-              >
-                Wedding Reception
-              </h3>
-
-              <div
-                className="
-                  my-7
-                  h-px
-                  w-16
-                  bg-[rgba(170,138,75,0.35)]
-                "
-              />
-
-              <div
-                className="
-                  w-full
-                  space-y-5
-                  text-left
-                "
-              >
-                <div
-                  className="
-                    flex
-                    items-start
-                    gap-4
-                  "
-                >
-                  <CalendarDays
-                    size={19}
-                    strokeWidth={1.6}
-                    className="
-                      mt-1
-                      shrink-0
-                      text-[var(--color-gold)]
-                    "
-                  />
-
-                  <div>
-                    <p
-                      className="
-                        text-[0.62rem]
-                        font-semibold
-                        uppercase
-                        tracking-[0.20em]
-                        text-[var(--color-muted)]
-                      "
-                    >
-                      Date
-                    </p>
-
-                    <p
-                      className="
-                        mt-1
-                        text-sm
-                        font-medium
-                        text-[var(--color-brown)]
-                        sm:text-base
-                      "
-                    >
-                      {formattedDate}
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className="
-                    flex
-                    items-start
-                    gap-4
-                  "
-                >
-                  <Clock3
-                    size={19}
-                    strokeWidth={1.6}
-                    className="
-                      mt-1
-                      shrink-0
-                      text-[var(--color-gold)]
-                    "
-                  />
-
-                  <div>
-                    <p
-                      className="
-                        text-[0.62rem]
-                        font-semibold
-                        uppercase
-                        tracking-[0.20em]
-                        text-[var(--color-muted)]
-                      "
-                    >
-                      Time
-                    </p>
-
-                    <p
-                      className="
-                        mt-1
-                        text-sm
-                        font-medium
-                        text-[var(--color-brown)]
-                        sm:text-base
-                      "
-                    >
-                      {
-                        wedding
-                          .reception
-                          .time
-                      }
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className="
-                    flex
-                    items-start
-                    gap-4
-                  "
-                >
-                  <MapPin
-                    size={19}
-                    strokeWidth={1.6}
-                    className="
-                      mt-1
-                      shrink-0
-                      text-[var(--color-gold)]
-                    "
-                  />
-
-                  <div>
-                    <p
-                      className="
-                        text-[0.62rem]
-                        font-semibold
-                        uppercase
-                        tracking-[0.20em]
-                        text-[var(--color-muted)]
-                      "
-                    >
-                      Venue
-                    </p>
-
-                    <p
-                      className="
-                        mt-1
-                        text-sm
-                        font-semibold
-                        text-[var(--color-brown)]
-                        sm:text-base
-                      "
-                    >
-                      {
-                        wedding
-                          .reception
-                          .name
-                      }
-                    </p>
-
-                    <p
-                      className="
-                        mt-1
-                        text-sm
-                        leading-6
-                        text-[var(--text-secondary)]
-                      "
-                    >
-                      {
-                        wedding
-                          .reception
-                          .address
-                      }
-                      ,{" "}
-                      {
-                        wedding
-                          .reception
-                          .city
-                      }
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </InfoCard>
-        </Stagger>
-
-        {/* ==========================================
-            Bible Verse
-      ========================================== */}
-
-        <FadeScale>
           <div
             className="
-              mx-auto
-              mt-16
-              max-w-3xl
-              sm:mt-20
+              order-2
+
+              lg:order-1
+              lg:border-r
+              lg:border-[rgba(184,138,59,0.16)]
+              lg:pr-8
+
+              xl:pr-12
             "
           >
-            <InfoCard
+            <EventDetail
+              label="Ceremony"
+              time={
+                wedding.ceremony
+                  .time
+              }
+              name={
+                wedding.ceremony
+                  .name
+              }
+              address={
+                wedding.ceremony
+                  .address
+              }
+              city={
+                wedding.ceremony
+                  .city
+              }
+              delay={0.18}
+            />
+          </div>
+
+          {/* ======================================
+              CENTER / DATE / RINGS
+
+              Mobile: first
+              Desktop: center
+          ====================================== */}
+
+          <div
+            className="
+              order-1
+              flex
+              flex-col
+              items-center
+
+              lg:order-2
+            "
+          >
+            <motion.span
+              initial={{
+                opacity: 0,
+              }}
+              whileInView={{
+                opacity: 1,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                delay: 0.08,
+                duration: 0.7,
+              }}
               className="
-                text-center
+                inline-block
+                border
+                border-[rgba(184,138,59,0.18)]
+                bg-[rgba(250,248,242,0.48)]
+                px-4
+                py-1
+
+                text-[7px]
+                font-normal
+                uppercase
+                tracking-[0.38em]
+                text-[rgb(110,82,68)]
+              "
+              style={{
+                fontFamily:
+                  "var(--font-raleway)",
+              }}
+            >
+              Wedding
+            </motion.span>
+
+            <div className="mt-4">
+              <WeddingRings />
+            </div>
+
+            <motion.p
+              initial={{
+                opacity: 0,
+                y: 8,
+              }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                delay: 0.16,
+                duration: 0.8,
+              }}
+              className="
+                mt-1
+                max-w-[290px]
+                text-[clamp(12px,3.5vw,16px)]
+                leading-[1.45]
+                text-[rgb(74,55,40)]
+
+                lg:text-[clamp(13px,1.2vw,17px)]
+              "
+              style={{
+                fontFamily:
+                  "var(--font-cinzel)",
+
+                fontWeight: 600,
+
+                letterSpacing:
+                  "0.04em",
+              }}
+            >
+              {formattedDate}
+            </motion.p>
+
+            {/* Mobile divider */}
+
+            <div
+              className="
+                mt-5
+                w-full
+
+                lg:hidden
               "
             >
-              {/* CSS Cross */}
-
-              <div
-                aria-hidden="true"
-                className="
-                  relative
-                  mx-auto
-                  flex
-                  h-9
-                  w-7
-                  items-center
-                  justify-center
-                "
-              >
-                <span
-                  className="
-                    absolute
-                    h-9
-                    w-[2px]
-                    rounded-full
-                    bg-[var(--color-gold)]
-                  "
-                />
-
-                <span
-                  className="
-                    absolute
-                    top-[10px]
-                    h-[2px]
-                    w-6
-                    rounded-full
-                    bg-[var(--color-gold)]
-                  "
-                />
-              </div>
-
-              <blockquote
-                className="
-                  mx-auto
-                  mt-7
-                  max-w-2xl
-                  text-xl
-                  leading-9
-                  italic
-                  text-[var(--color-brown)]
-                  sm:text-2xl
-                "
-                style={{
-                  fontFamily:
-                    "var(--font-editorial)",
-                }}
-              >
-                “Therefore what
-                God has joined
-                together, let no
-                one separate.”
-              </blockquote>
-
-              <p
-                className="
-                  mt-7
-                  text-[0.65rem]
-                  font-semibold
-                  uppercase
-                  tracking-[0.30em]
-                  text-[var(--color-gold-deep)]
-                "
-              >
-                Mark 10:9
-              </p>
-            </InfoCard>
+              <DetailDivider />
+            </div>
           </div>
-        </FadeScale>
+
+          {/* ======================================
+              RECEPTION
+
+              Mobile: third
+              Desktop: right
+          ====================================== */}
+
+          <div
+            className="
+              order-3
+
+              lg:border-l
+              lg:border-[rgba(184,138,59,0.16)]
+              lg:pl-8
+
+              xl:pl-12
+            "
+          >
+            <EventDetail
+              label="Reception"
+              time={
+                wedding.reception
+                  .time
+              }
+              name={
+                wedding.reception
+                  .name
+              }
+              address={
+                wedding.reception
+                  .address
+              }
+              city={
+                wedding.reception
+                  .city
+              }
+              delay={0.26}
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );
