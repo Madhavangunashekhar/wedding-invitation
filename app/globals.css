@@ -28,3 +28,8 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* Allow interaction with Google Maps inside Venue */
+.lenis.lenis-smooth #venue iframe {
+  pointer-events: auto;
+}

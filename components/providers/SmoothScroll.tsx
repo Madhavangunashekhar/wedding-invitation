@@ -51,7 +51,7 @@ export default function SmoothScroll({
           offset: -88,
           duration: 1,
           easing: luxuryEase,
-          lock: true,
+          lock: false,
         },
       }}
     >

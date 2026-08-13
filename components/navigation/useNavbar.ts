@@ -26,16 +26,17 @@ export default function useNavbar() {
     setIsMobileMenuOpen,
   ] = useState(false);
 
-  const accumulatedDelta = useRef(0);
+  const accumulatedDelta =
+    useRef(0);
 
   const lastDirection = useRef<
     "up" | "down" | null
   >(null);
 
-  /*
-   * Track scroll direction without adding another
-   * native window scroll listener.
-   */
+  /* ==========================================
+     Scroll Direction
+  ========================================== */
+
   useMotionValueEvent(
     scrollY,
     "change",
@@ -51,14 +52,15 @@ export default function useNavbar() {
       const nextScrolled =
         currentScrollY > 50;
 
-      setIsScrolled((current) =>
-        current === nextScrolled
-          ? current
-          : nextScrolled
+      setIsScrolled(
+        (current) =>
+          current === nextScrolled
+            ? current
+            : nextScrolled
       );
 
       /*
-       * Always keep the navbar visible near the top
+       * Keep navbar visible near the top
        * or while the mobile menu is open.
        */
       if (
@@ -66,7 +68,9 @@ export default function useNavbar() {
         isMobileMenuOpen
       ) {
         accumulatedDelta.current = 0;
-        lastDirection.current = null;
+
+        lastDirection.current =
+          null;
 
         setIsVisible(true);
 
@@ -74,56 +78,73 @@ export default function useNavbar() {
       }
 
       /*
-       * Ignore tiny movement caused by trackpad
-       * vibration or momentum settling.
+       * Ignore tiny movement.
        */
-      if (Math.abs(delta) < 0.5) {
+      if (
+        Math.abs(delta) < 0.5
+      ) {
         return;
       }
 
       const direction =
-        delta > 0 ? "down" : "up";
+        delta > 0
+          ? "down"
+          : "up";
 
       /*
-       * Reset accumulated movement when the
-       * direction changes.
+       * Reset accumulated movement
+       * when direction changes.
        */
       if (
         direction !==
         lastDirection.current
       ) {
-        accumulatedDelta.current = delta;
+        accumulatedDelta.current =
+          delta;
       } else {
-        accumulatedDelta.current += delta;
+        accumulatedDelta.current +=
+          delta;
       }
 
-      lastDirection.current = direction;
+      lastDirection.current =
+        direction;
 
       /*
-       * Hide only after enough downward movement.
+       * Hide navbar after enough
+       * downward movement.
        */
       if (
-        accumulatedDelta.current > 20
+        accumulatedDelta.current >
+        20
       ) {
         setIsVisible(false);
+
         accumulatedDelta.current = 0;
       }
 
       /*
-       * Show slightly faster when scrolling upward.
+       * Show navbar slightly faster
+       * while scrolling upward.
        */
       if (
-        accumulatedDelta.current < -12
+        accumulatedDelta.current <
+        -12
       ) {
         setIsVisible(true);
+
         accumulatedDelta.current = 0;
       }
     }
   );
 
+  /* ==========================================
+     Mobile Menu
+  ========================================== */
+
   const openMobileMenu =
     useCallback(() => {
       setIsMobileMenuOpen(true);
+
       setIsVisible(true);
     }, []);
 
@@ -132,12 +153,15 @@ export default function useNavbar() {
       setIsMobileMenuOpen(false);
     }, []);
 
-  /*
-   * Close the menu when switching to desktop.
-   */
+  /* ==========================================
+     Close on Desktop
+  ========================================== */
+
   useEffect(() => {
     function handleResize() {
-      if (window.innerWidth >= 1024) {
+      if (
+        window.innerWidth >= 1024
+      ) {
         closeMobileMenu();
       }
     }
@@ -155,9 +179,10 @@ export default function useNavbar() {
     };
   }, [closeMobileMenu]);
 
-  /*
-   * Close the mobile navigation with Escape.
-   */
+  /* ==========================================
+     Escape Key
+  ========================================== */
+
   useEffect(() => {
     if (!isMobileMenuOpen) {
       return;
@@ -166,7 +191,9 @@ export default function useNavbar() {
     function handleKeyDown(
       event: KeyboardEvent
     ) {
-      if (event.key === "Escape") {
+      if (
+        event.key === "Escape"
+      ) {
         closeMobileMenu();
       }
     }
@@ -188,35 +215,20 @@ export default function useNavbar() {
   ]);
 
   /*
-   * Prevent the page behind the mobile menu
-   * from scrolling.
+   * IMPORTANT:
+   *
+   * Do NOT manually set:
+   *
+   * document.body.style.overflow
+   * document.documentElement.style.overflow
+   *
+   * The mobile navigation overlay itself
+   * handles scroll containment.
+   *
+   * Changing <html> overflow can interfere
+   * with Lenis autoToggle and leave smooth
+   * scrolling stopped after navigation.
    */
-  useEffect(() => {
-    if (!isMobileMenuOpen) {
-      return;
-    }
-
-    const previousBodyOverflow =
-      document.body.style.overflow;
-
-    const previousHtmlOverflow =
-      document.documentElement.style
-        .overflow;
-
-    document.body.style.overflow =
-      "hidden";
-
-    document.documentElement.style.overflow =
-      "hidden";
-
-    return () => {
-      document.body.style.overflow =
-        previousBodyOverflow;
-
-      document.documentElement.style.overflow =
-        previousHtmlOverflow;
-    };
-  }, [isMobileMenuOpen]);
 
   return {
     isScrolled,

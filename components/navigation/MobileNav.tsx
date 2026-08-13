@@ -34,6 +34,7 @@ export default function MobileNav({
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
+          data-lenis-prevent
           initial={{
             opacity: 0,
           }}
@@ -54,7 +55,8 @@ export default function MobileNav({
             flex
             items-center
             justify-center
-            overflow-hidden
+            overflow-y-auto
+            overscroll-contain
             bg-[rgba(247,243,232,0.94)]
             px-6
             backdrop-blur-2xl

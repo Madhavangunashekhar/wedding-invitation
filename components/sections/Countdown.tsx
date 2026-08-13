@@ -190,7 +190,7 @@ function CountdownCard({
       }}
       className="
         flex
-        min-w-[66px]
+        min-w-[60px]
         max-w-[88px]
         flex-1
 
