@@ -9,8 +9,12 @@ import {
   motion,
 } from "framer-motion";
 
+import MusicToggle from "@/components/ui/MusicToggle";
 import Hero from "@/components/hero/Hero";
+
 import WelcomeScreen from "@/components/invitation/WelcomeScreen";
+
+import useWeddingMusic from "@/hooks/useWeddingMusic";
 
 type Stage =
   | "welcome"
@@ -23,6 +27,27 @@ export default function InvitationFlow() {
   ] = useState<Stage>(
     "welcome"
   );
+
+  const {
+    startMusic,
+    isMuted,
+    toggleMute,
+  } = useWeddingMusic();
+
+  function handleOpenInvitation() {
+    /*
+     * Starting music here is important.
+     *
+     * If autoplay was blocked when
+     * the page first loaded, this
+     * function is being called directly
+     * from the guest's wax-seal tap,
+     * so the browser should allow audio.
+     */
+    startMusic();
+
+    setStage("hero");
+  }
 
   return (
     <AnimatePresence
@@ -53,16 +78,15 @@ export default function InvitationFlow() {
           }}
         >
           <WelcomeScreen
-            onOpen={() =>
-              setStage(
-                "hero"
-              )
+            onOpen={
+              handleOpenInvitation
             }
           />
         </motion.div>
       )}
 
-      {stage === "hero" && (
+      {stage ===
+        "hero" && (
         <motion.div
           key="hero"
           initial={{
@@ -84,6 +108,10 @@ export default function InvitationFlow() {
           }}
         >
           <Hero />
+          <MusicToggle
+            isMuted={isMuted}
+            onToggle={toggleMute}
+          />
         </motion.div>
       )}
     </AnimatePresence>
