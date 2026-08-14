@@ -6,7 +6,7 @@ import {
 } from "framer-motion";
 
 import Navbar from "@/components/navigation/Navbar";
-
+import IdleAutoScroll from "@/components/effects/IdleAutoScroll";
 import WeddingDetails from "@/components/sections/WeddingDetails";
 import Countdown from "@/components/sections/Countdown";
 import Venue from "@/components/sections/Venue";
@@ -25,6 +25,7 @@ export default function Hero() {
 
   return (
     <>
+      <IdleAutoScroll />
       <Navbar />
 
       {/* ==========================================
